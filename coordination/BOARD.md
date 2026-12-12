@@ -85,3 +85,10 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   live wakes correctly made no proposal). Left to do: set `ARC_STATUS_URL` once the Azure app is
   up, because `STATE.md` on `main` was about 1,900 ticks old when tested. Unsure: the `/status`
   snapshot has no events, so on that source only failed receipts wake the agent early.
+
+## Daemon on Azure — live since tick 4094
+
+- Daemon runs on Azure (arc-groundseg, https://arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io) since tick 4094; cloud-session daemon stopped. Do not start `python -m groundseg run` anywhere else.
+- Image `astroridgeacrdafa2e.azurecr.io/arc-groundseg:v1` (digest `sha256:447019a5…`), built locally (ACR Tasks are not allowed on this subscription), one replica (min 1 / max 1), revision `arc-groundseg--0000001`.
+- Verified at tick 4121: `/status` healthy, epoch 9, ticks advancing, `launch_enabled: false`, `launch_hold: null`; `/mcp` returns 401 without the token.
+- Database is empty before tick 4094 and lives on ephemeral container storage: no launch campaigns from Azure until `GROUNDSEG_DB` sits on a mounted volume.

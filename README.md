@@ -89,7 +89,7 @@ pip install anthropic azure-cosmos azure-identity
 echo 'ANTHROPIC_API_KEY=sk-ant-...' >> .env      # gitignored
 ```
 ```bash
-az login --tenant 9f02a255-40c7-4a36-90e2-bf77ca500020 --use-device-code   # for the Cosmos log
+az login --tenant <tenant-id> --use-device-code   # for the Cosmos log
 ```
 ```bash
 python -m groundseg.strategy.agent               # loop

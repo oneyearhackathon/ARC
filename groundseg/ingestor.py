@@ -65,6 +65,8 @@ class Ingestor:
         """Epoch-reset and eviction-gap detection shared by hello + HTTP pages."""
         epoch, last_seq, _ = self.db.cursor()
         h_epoch = hello.get("stream_epoch")
+        if h_epoch is None:
+            return  # some pages omit the epoch; never treat that as a reset
         if epoch is None:
             self.db.reset_epoch(h_epoch, "first_boot")
             return

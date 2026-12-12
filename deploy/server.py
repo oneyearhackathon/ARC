@@ -33,7 +33,16 @@ def _ro():
 
 def snapshot():
     p = db.latest_pulse() or {}
+    epoch, last_seq, last_tick = db.cursor()
+    try:
+        from groundseg.control.daemon import load_policy
+        launch_enabled = bool(load_policy().get("launch_enabled"))
+    except Exception:
+        launch_enabled = None
     return {
+        "healthy": last_tick is not None,
+        "stream_epoch": epoch, "last_seq": last_seq, "last_tick": last_tick,
+        "launch_enabled": launch_enabled, "launch_hold": db.kv_get("launch_hold"),
         "tick": p.get("tick"),
         "cash": p.get("cash"),
         "credit_debt": p.get("credit_debt"),

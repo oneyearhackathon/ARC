@@ -259,3 +259,4 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **Cost and payback:** at most $36k of cash in escrow (returned if unfilled). Expected gain about $2,000/t, so about $20k per 10 t, realised within tens of ticks of a fill.
 - **What can go wrong:** co-36918 stops buying after we fill; the parts then count at about $927/t and the loss is up to about $27k. No seller may come at all (cost $0). Fees are 0.5% a side.
 - This is the small paid trial; size goes up only after one full round trip.
+- **Result (tick 6861): rejected, $0 spent.** Receipt: "posting a buy order at 'leo_return' requires an operational assembly at that node". We have no assembly anywhere, so the parts flip is closed to us; an assembly in `leo_return` (100% collision risk) would cost far more than the flip earns. Sell orders need only custody, which is why ours worked. Dead end recorded.

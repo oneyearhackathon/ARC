@@ -1,0 +1,37 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Small paid trial: buy dumped structural parts at leo_return cheaply and relist them at $5,400 for the steady buyer co-36918.",
+  "actions": [
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "buy",
+      "limit_price": 3600.0,
+      "quantity": 10.0,
+      "ttl_ticks": 400
+    }
+  ],
+  "est_cost_usd": 36000,
+  "evidence": "Order book and trades at tick 6846: co-36918 bought 80 t at $5,427 at ticks 6827-6835 and 62 t at $2,914 from co-37003 at ticks 6787-6795; only competing parts bid is 3.6 t at $3,000. Case posted on the board first. Worst case about -$27k if the buyer disappears after our fill; $0 if nothing fills.",
+  "urgency_ticks": 50,
+  "forwarded": {
+    "inbox_file": "20261212T234827Z-flightops-parts-bid-trial.json",
+    "ts": "2026-12-12T23:48:29Z"
+  },
+  "result": {
+    "ok": false,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T234827Z-flightops-parts-bid-trial",
+    "tick": 6860,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": false,
+        "summary": "posting a buy order at 'leo_return' requires an operational assembly at that node",
+        "tick": 6861
+      }
+    ]
+  }
+}

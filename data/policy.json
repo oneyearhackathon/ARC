@@ -1,1 +1,1 @@
-{"launch_enabled": false, "min_cash_reserve_usd": 1500000}
+{"launch_enabled": false, "min_cash_reserve_usd": 1500000, "scrap_below_health": 0.08}

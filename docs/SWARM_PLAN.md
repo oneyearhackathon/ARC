@@ -1,6 +1,19 @@
 # ARC swarm on Azure: gatekeeper, Durable workflows, logs
 
 Plan written 2026-12-12 at about 2:40 PM PT (tick ~5000). **Nothing here is deployed yet.**
+
+**Status at 15:30 PT, 2026-12-12.** Still a plan: `arc-swarm` and the gatekeeper are not built. Changed since
+it was written:
+- Durable is no longer blocked on credentials. The endpoint, MCP server and project arrived at the event; an
+  undertaking, an `arc-orchestrator` agent and five rules exist (stored as proposed, so they block nothing).
+  The orchestrator session running since 14:57 PT has no `di_*` tools, so no request has a Durable trace yet
+  (`coordination/BOARD.md`).
+- The pad tariff is done: tick 5623 opened pad `pad-co-36967-home` at `earth_azores` to rivals ($4,000 per
+  launch, $4.90 dish peering) and capped what we pay rivals at $0. Whether any rival launches from it is
+  still unmeasured.
+- Logs: `deploy/export_logs.sh` exports the daemon's console logs to `logs/<date>/` (read-only query).
+- The orchestrator now runs without human approval gates (`CLAUDE.md` rule 8, PR #15), so the gatekeeper
+  checks below would be the only automatic limit on credit and deals with other companies.
 Owner of this plan: Platform lane. Decisions marked **(decide)** need a human.
 
 ## Goal

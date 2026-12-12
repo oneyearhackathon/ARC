@@ -14,8 +14,8 @@ Claude Code agents on the team's laptops never call the game's actions endpoint.
 request file to the operator inbox on an Azure Files share; the 1 s control daemon in the `arc-groundseg`
 Container App is the only process that sends actions, with an idempotency key, and writes the receipt
 back. The stream ingestor keeps SQLite current, so agents read `/status` or `/mcp` instead of pulling paid
-telemetry. Durable Intelligence holds an audit trace of each request (`di_action_check` before,
-`di_cache_upsert` after); its rules do not block anything yet. Console logs go to Log Analytics and are
+telemetry. Durable Intelligence is set up (undertaking, agent, five rules stored as proposed) but not yet
+in the loop: the running orchestrator session has no `di_*` tools, so no request has a Durable trace yet. Console logs go to Log Analytics and are
 exported with `deploy/export_logs.sh` into `logs/<date>/`.
 
 The diagram is code: edit `docs/architecture/build.py` and run `python3 docs/architecture/build.py --png`.

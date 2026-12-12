@@ -33,7 +33,7 @@ def arc():
     # Row 0: services somebody else runs.
     N("gh", 0, 0, "GitHub repo", "board, request files, exported logs",
       icon="brand-github", kind="external")
-    N("di", 1, 0, "Durable Intelligence", "undertaking, 5 rules, audit trace",
+    N("di", 1, 0, "Durable Intelligence", "undertaking and 5 rules, set up; not yet called",
       kind="external", accent=GAME)
     N("sr", 3, 0, "Space Race server", "actions API, WebSocket stream",
       kind="external", accent=GAME)
@@ -41,7 +41,7 @@ def arc():
     # Rows 2-3: ours. Column 0 runs on laptops, columns 1-3 on Azure.
     N("orch", 0, 2, "Orchestrator agent", "Claude Code, Flight Ops",
       icon="brand-anthropic", step=1)
-    N("strat", 0, 3, "Strategy agent", "Claude Fable 5.2, each minute",
+    N("strat", 0, 3, "Strategy agent", "Claude Fable 5.2, every 45-60 s",
       icon="brand-anthropic")
     N("inbox", 1, 2, "Operator inbox", "Azure Files share",
       kind="logic", accent=AZURE, step=2)
@@ -65,7 +65,7 @@ def arc():
     E = Edge
     edges = [
         E(n["orch"], n["gh"], "git"),
-        E(n["orch"], n["di"], "action check", route="hv"),
+        E(n["orch"], n["di"], "set up", route="hv", dashed=True),
         E(n["orch"], n["inbox"], "file"),
         E(n["inbox"], n["daemon"], "poll"),
         E(n["daemon"], n["sr"], "actions", route="hv"),
@@ -77,7 +77,7 @@ def arc():
     note = [
         "One writer: only the control daemon calls the game's actions endpoint. Every agent asks through a request file in the operator inbox, with who, why and cost; the daemon sends it with an idempotency key and writes the receipt back. Paid telemetry is never pulled by an agent: /status and the bearer-protected /mcp serve the ingested state.",
         "DEPLOYED 2026-12-12: Container App arc-groundseg, revision 0000004 (image v4), one replica, westus3. The daemon, ingestor, /status and /mcp run in that one container; SQLite and the inbox live on its Azure Files share. Launches are off: launch_enabled is false in data/policy.json.",
-        "Durable Intelligence is an audit trace, not a gate: the orchestrator calls di_action_check before a request and di_cache_upsert after the receipt, but the five rules are stored as proposed and block nothing. The real gates are launch_enabled, launch_hold and the payback test.",
+        "Durable Intelligence is set up, not yet in the loop: an earlier session created the undertaking, the arc-orchestrator agent and five rules (stored as proposed, so they block nothing). The orchestrator session running since 14:57 PT has no di_* tools, so no di_action_check or cache write was made for today's orders (coordination/BOARD.md). The real gates are launch_enabled, launch_hold and the payback rule.",
         "The strategy agent runs on a laptop, not on Azure, and logs to Cosmos DB (dashed). Logs are exported with deploy/export_logs.sh into logs/<date>/. NOT BUILT: the arc-swarm app and the gatekeeper in docs/SWARM_PLAN.md.",
     ]
     return ("arc-architecture.svg", "ARC ground segment",

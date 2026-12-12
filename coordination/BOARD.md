@@ -124,3 +124,10 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   - rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. That is the open opportunity, but it needs off-Earth mining (Task 2).
 - `launch_enabled` stays false on the share until a campaign passes the payback test; `launch_hold` (epoch 10) also stays until flight software is requalified against the new build.
 - New: operator inbox on the Azure daemon and a 5-minute cap on resync snapshots (image v3, `deploy/AZURE_DEPLOY.md`). Backfill `KeyError('stream_epoch')` fixed in code, ships with the next image.
+
+## Image v4 live — revision arc-groundseg--0000004 since tick 4803 (14:22 PST)
+
+- Built from main `33ca60f` (inbox, resync cap, backfill fix, MCP host fix) with database files excluded from the build (PR #13). Revision 3 was deactivated and at zero replicas before revision 4 was created; only one revision was ever active.
+- Downtime ~22 s (under the 16-tick ring): no resync snapshot was taken.
+- Verified: `/status` healthy, ticks advancing (4828 -> 4836), `/mcp` 401 without token and 200 with it (`tools/list` answers; the 421 is gone).
+- Server is on **stream epoch 11** (another restart after epoch 10); `launch_hold` stays set, `launch_enabled` false. Inbox empty; per Platform, no inbox drops before judging (actions and stand requests are not gated by the freeze).

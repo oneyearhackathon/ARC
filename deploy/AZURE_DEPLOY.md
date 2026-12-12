@@ -8,6 +8,9 @@ and ask 1yh before each step marked **(ASK)**.
 Read `CLAUDE.md` and `docs/NEV_PLAYBOOK.md` ("Starting checklist for the next
 orchestrator") first.
 
+**Live as of 2026-12-12 15:30 PT:** revision `arc-groundseg--0000004`, image v4, one replica, multiple-revision
+mode; older revisions are deactivated. Image v5 (`clear_hold`, board task 12) is not deployed.
+
 ## Rules
 
 - **One writer to the sim.** The daemon that ran in the Claude Code cloud session

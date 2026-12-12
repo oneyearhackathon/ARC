@@ -12,6 +12,10 @@ TURN_EXP = 0.62
 H_HOLD = 190000.0      # parking altitude held during the stage-2 burn
 PERI_GOAL = 162000.0   # SECO once periapsis altitude exceeds this
 G_LIMIT = 4.0
+QA_FRAC = 0.15         # stage-1 nose-up q*sin(aoa) budget as a fraction of max-q limit
+UP_MAX = 14.0          # deg, cap on pitch above the velocity vector in stage 1
+SEP_Q = 2500.0         # Pa, do not stage on the reserve above this dynamic pressure
+SEP_FLOOR_T = 4.0      # stage regardless once stage-1 fuel is this low
 
 
 def step(telem, mem):
@@ -71,12 +75,18 @@ def step(telem, mem):
                 lim = 2.5
                 if q < 6000.0:
                     lim = 6.0
-                pitch = clamp(pitch, fpa - lim, fpa + lim)
+                # Nose-up authority: with an engine out the stack climbs slowly and gravity
+                # flattens the path inside the dense air. Allow pitching above the velocity
+                # vector up to a q-alpha budget (structural limit is 0.30 * qlim).
+                up = clamp(degrees(asin(clamp(QA_FRAC * qlim / q, 0.0, 1.0))), lim, UP_MAX)
+                pitch = clamp(pitch, fpa - lim, fpa + up)
         if q > 0.62 * qlim:
             throttle = clamp(1.0 - 3.2 * (q / qlim - 0.62), 0.32, 1.0)
         glim = G_LIMIT * 9.80665 * mass / fmax
         throttle = clamp(min(throttle, glim), 0.32, 1.0)
-        if fuel <= RESERVE_T:
+        # Stage on the recovery reserve only once clear of the dense air; a low-thrust
+        # stack keeps burning into the reserve (booster expended) to save the payload.
+        if fuel <= RESERVE_T and (q < SEP_Q or fuel <= SEP_FLOOR_T):
             out["stage_sep"] = True
         out["throttle"] = throttle
         out["pitch_deg"] = clamp(pitch, -90.0, 90.0)
@@ -107,5 +117,10 @@ def step(telem, mem):
     sinp = clamp(need / max(0.1, a_thr), -0.35, 0.92)
     out["throttle"] = throttle
     out["active_engines"] = engines
-    out["pitch_deg"] = degrees(asin(sinp))
+    pitch = degrees(asin(sinp))
+    if q > 800.0 and hypot(vr, vrel) > 60.0:
+        fpa = degrees(atan2(vr, vrel))
+        up = clamp(degrees(asin(clamp(QA_FRAC * qlim / q, 0.0, 1.0))), 2.5, 60.0)
+        pitch = clamp(pitch, fpa - 2.5, fpa + up)
+    out["pitch_deg"] = pitch
     return out

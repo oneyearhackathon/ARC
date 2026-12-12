@@ -55,6 +55,18 @@ class Twin(unittest.TestCase):
         self.assertTrue(r.ok, r.diagnostic)
         self.assertTrue(r.booster.ok, r.booster.diagnostic)
 
+    def test_ascent_survives_one_engine_out(self):
+        # flt-39240 (tick 3013) lost a tanker with ~11% low thrust from lift-off.
+        bp = json.loads((config.ROOT / "data" / "bp_starter_lifter_mk1.json").read_text())
+        for thrust in (0.889, 0.86):
+            env = flight.Env(lat_deg=36.997, elevation_m=94.0, azimuth_deg=51.0,
+                             wind_shear_ms=7.9, thrust_disp=thrust)
+            r = flight.run_ascent(flight.Vehicle.from_blueprint(bp), env,
+                                  vm.load(flightsw.source("ascent", RESERVE_T=50.0)),
+                                  payload_t=13.4,
+                                  booster_step=vm.load(flightsw.source("booster_landing")))
+            self.assertTrue(r.ok, f"thrust {thrust}: {r.diagnostic}")
+
 
 if __name__ == "__main__":
     unittest.main()

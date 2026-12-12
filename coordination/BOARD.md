@@ -56,3 +56,9 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Daemon scrapped asm-38334 at 0.29 health while it still earned; `scrap_below_health` is now 0.08.
 - Beamed energy: $376/MWh, world supply 54.5 MWh/tick.
 - Spending frozen (`launch_enabled: false`). asm-39229 needs ~7.7 t more hydrolox in `leo_return` to reach GEO.
+
+## GNC — ascent hardened against engine-out (twin only, $0)
+
+- `ascent.py`: stage 1 may pitch above the velocity vector within a q-alpha budget (`QA_FRAC` 0.15 of the max-q limit, cap `UP_MAX` 14 deg); staging on the recovery reserve waits until q < 2.5 kPa (else burns into the reserve down to 4 t); stage 2 respects the same q-alpha budget while still in the atmosphere.
+- Twin results at azimuth 51: old guidance reached orbit 0/8 at 88.9% thrust and 6/8 at 92%; new guidance 8/8 from 85% to 105% (payload 7.5 and 13.4 t, shear 5/25 m/s, density +-8%), booster recovered in all. 150-case Monte Carlo (thrust 80-106%, shear 0-30, density +-12%): no orbit failure above ~84% thrust; all 10 failures were below 84%. Nominal flight unchanged (Max-Q 27.0 kPa, booster 1.58 m/s).
+- Not yet done: a paid stand run of the new program ($2,000; the stand cannot inject an engine-out, so it would only confirm the nominal case). The daemon will upload the new program automatically on the next campaign (content-addressed name).

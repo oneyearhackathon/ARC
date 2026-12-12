@@ -17,6 +17,10 @@ metals ($105k/t) and zero-g manufacturing ($175k/t) have **zero world supply**. 
 restarted at tick ~4485 (stream epoch 10); `launch_hold` is set until flight software is
 requalified. The board's "State at tick ~4600" note has the numbers.
 
+Spending approval has changed too: the owner pre-approved autonomous spending under one rule
+(`CLAUDE.md` rule 8). Where the text below says to ask the owner first, post the case on the
+board and proceed.
+
 ## Where we stand (tick 3255)
 
 | | |

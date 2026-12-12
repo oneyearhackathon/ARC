@@ -17,15 +17,18 @@ earns, what has lost money, the working launch recipe and the current holdings.
 3. **Do not open your own stream ingestor or dashboard against the team token** unless the
    board assigns it to you. Free public endpoints are fine at a modest rate: `/v1/catalog`,
    `/v1/market/*`, `/v1/rfps`, `/v1/leaderboard`, `/v1/p2p/listings`, `/docs/*`.
-4. **The hosted Space Race MCP is for docs and inspection only** — never for actions, and
-   never for its state/telemetry tools.
+4. **The hosted Space Race MCP is for docs, inspection and its `di_*` Durable Intelligence
+   tools only** — never for sim actions, and never for its state/telemetry tools.
 5. **The team token lives only in `.env`** (gitignored) or your session's secret store.
    Never commit it, paste it into a file, or put it in a URL in committed text.
 6. **Metered test stands** ($2,000 flight, $750 autonomy): iterate in the local twin
    (`groundseg/sim`) first; never auto-retry a stand call; log the run on the board.
 7. **Tell the truth on the board.** Report failures, costs and unknowns as they are.
-8. **The owner approves each spend.** `data/policy.json` `launch_enabled: false` and a set
-   `launch_hold` are stop signs; put cost, payback and risks to a human before lifting them.
+8. **Spending is pre-approved by the owner (2026-12-12) under one rule:** spend only on things
+   very likely to raise the rate at which NEV grows. The orchestrator decides without waiting
+   for a human and stops only when a human says "pause". Post cost, payback and risks on the
+   board before each spend. `launch_enabled: false` is lifted only for a campaign that passes
+   that rule; a set `launch_hold` is cleared only after flight software is requalified.
 
 ## Lanes
 

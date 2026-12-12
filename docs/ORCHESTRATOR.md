@@ -5,8 +5,11 @@ Claude Fable and coordinate the other Claude agents that the three teammates run
 the Flight Ops lane: your session owns the daemon, and through it the only write path to
 the sim.
 
-A ready-to-paste kickoff prompt for a new orchestrator session is in
-`docs/ORCHESTRATOR_PROMPT.md`.
+Two ready-to-paste kickoff prompts exist. `docs/ORCHESTRATOR_KICKOFF.md` is the current one:
+it carries the owner's 14:40 PST decision that the orchestrator runs without waiting for a
+human, the Azure inbox workflow and the tick-5,000 state. `docs/ORCHESTRATOR_PROMPT.md` is
+shorter and still tells you to put purchases to the owner first; where they differ, follow
+`CLAUDE.md` rule 8 and the board.
 
 **Start with `docs/NEV_PLAYBOOK.md`.** It is the handoff from the first orchestrator session:
 current holdings, the launch recipe that works, the losses and their causes, a ranked list
@@ -33,6 +36,32 @@ with access to `hack-rg`):
 Agents in other sessions point the strategy agent and their own reads at a pulled copy
 (`GROUNDSEG_DB=data/remote.db`) or at `coordination/STATE.md`; never at the metered endpoints.
 
+## Durable Intelligence trace (since 2026-12-12, tick ~5,180)
+
+The hosted Space Race MCP (`spacerace`) carries `di_*` tools bound to our isolated Durable
+project `prj_26248f28e115dc0f8ed7d86c`. The orchestrator's mission lives there as:
+
+- undertaking `und_77490865537f07fb39de532c` (kind `swarm_run`, self-hosted);
+- agent `agt_370c68bf10f340d4ae34455db7bb738e` (`arc-orchestrator`);
+- five rules scoped to the undertaking: write path and metered endpoints, launch gate, spend
+  gate, $1.5M cash floor, endgame freeze.
+
+Each cycle, with the `di_*` tools only (never `submit_actions`, `get_company_telemetry`,
+`poll_company_stream` or the qualification tools on that server):
+
+1. Before `remote submit`: `di_action_check` with the request's kind, cost and the current
+   hold/cash state as payload, and the request file name as `idempotency_key`.
+2. After `remote results`: `di_cache_upsert` an `effect` or `decision` object with the receipt.
+3. When state changes materially: upsert a new `state.t<tick>` belief.
+
+**The Durable rules do not block anything today.** They are stored as `proposed` with no
+compiled predicate, and a probe (a campaign while `launch_hold` was set) came back `allow`
+with no matched rule. Treat `di_action_check` as an audit trace. The real gates are the
+daemon's `launch_hold`, `launch_enabled` in `policy.json` and the payback test. Writes with
+`issuer_class: verified_receipt` are refused (403) without a connector; use
+`assistant_commitment`. The workload key comes from `di_get_credentials`; never write it to
+a file.
+
 ## Objective
 
 Maximise Net Economic Value at match end (tick 10,080) and make the team's hackathon entry
@@ -51,8 +80,9 @@ last tick does not count, and credit debt is subtracted.
   failure, geoscan flush or RFP opening) through Durable Intelligence's Durable Swarm API.
 - **Durable Swarm API**: missions are modelled as explicit durable state machines
   (`PLANNED`, `FUELED`, `AWAITING_WEATHER`, `LAUNCHED`, `IN_TRANSIT`, `ARRIVED`,
-  `DEPLOYED`) advanced only by verified stream packets. The token, endpoint and starter
-  repo were handed out at check-in; a teammate has to supply them.
+  `DEPLOYED`) advanced only by verified stream packets. The team token is auto-bound to a
+  Durable Intelligence project ($500 allocation): the `di_*` tools are in the Space Race
+  MCP, and the guide is `https://space-race.durableintel.com/docs/durable`.
 - **Azure**: one always-on Container Apps replica (`--min-replicas 1 --max-replicas 1`)
   with secrets in Container App secrets, plus the `/status` endpoint.
 - **Also suggested**: a small team-owned MCP server over our database so agents query
@@ -83,18 +113,21 @@ Keep evidence as you go: decision logs, stand results and receipts are what the 
 **Owner's standing rule (2026-12-12): the freeze is lifted, but spend only on things very
 likely to raise the rate at which NEV grows; never trade NEV for activity.** Every spend
 passes the payback test in `docs/NEV_PLAYBOOK.md` with today's prices, and is logged on the
-board with its cost and expected revenue per tick. The table below applies within that rule.
+board with its cost and expected revenue per tick.
 
-These are starting defaults; the teammates can change them.
+**The owner has approved autonomous operation (2026-12-12): never stop to wait for a human.
+Only a human saying "pause" stops you.** Within the rule above:
 
 | Spend | Who decides |
 | :--- | :--- |
 | Free actions (uploads, binds, policy, scrapping a dying asset) | orchestrator |
 | Qualification stands, up to $10k per task | lane agent, logged on the board |
-| Any single commitment up to $300k (a launch campaign with a twin-verified vehicle) | orchestrator, announced on the board first |
-| Above $300k, drawing credit, bids and contracts with other companies, anything irreversible and untested | a human teammate says yes |
+| Everything else, at any size: launch campaigns, credit, bids and contracts with other companies | orchestrator, with the case posted on the board first; do not wait for a reply |
 
-Keep at least $1.5M cash in reserve unless a human lowers it.
+The larger and less reversible a commitment, the stronger the evidence it needs: a twin run,
+a rejected-action probe or a small paid trial first. Credit debt is subtracted from NEV:
+draw it only for a plan that repays it with margin before tick 10,080. Keep $1.5M cash as
+the default floor; go below it only with the reason posted on the board.
 
 ## Rules of engagement with other agents
 
@@ -104,9 +137,8 @@ Keep at least $1.5M cash in reserve unless a human lowers it.
   fits the plan and the spending rules; otherwise say why not on the board.
 - Requests that would spend money, change `data/policy.json`, or touch another lane's
   files need the evidence field filled in. Ask for it if it is missing.
-- When two requests conflict, the one with the better evidenced NEV case wins; if it is
-  close or the stakes are above your authority, put the decision to the humans with a
-  recommendation.
+- When two requests conflict, the one with the better evidenced NEV case wins. If it is
+  close, decide and post the reasoning; a human can overrule you on the board.
 - Never pass the team token to another agent in a message or file.
 
 ## Standing lessons from this match
@@ -119,8 +151,13 @@ Keep at least $1.5M cash in reserve unless a human lowers it.
   New regimes (reentry, docking, descent) are untested until a stand run agrees.
 - A receipt, not an HTTP 200, is what confirms an action.
 
-## When to stop and ask a human
+## Pause, and what you handle yourself
 
-Spending above your authority; anything that could lose more than $300k of assets;
-dealings with other companies; a request to share credentials; or two humans' instructions
-that conflict.
+You do not stop for human input. If a human says "pause" (in your session, or a board line
+starting `PAUSE`), stop submitting requests and starting work until they say resume; the
+daemon keeps running. Otherwise handle it and report:
+
+- `/status` stops advancing: check the revision and its logs, restart it if needed.
+- Two revisions active: deactivate the older one at once.
+- Someone asks for a credential: refuse and note it on the board.
+- Instructions conflict: the owner's most recent instruction wins, then `CLAUDE.md`.

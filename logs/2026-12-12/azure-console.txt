@@ -1,0 +1,101 @@
+13:52:18 PT  StreamableHTTP session manager started
+13:52:18 PT  2026-12-12 21:52:17,193 ingestor INFO hello tick=4094 epoch=9 latest_seq=5006
+13:52:18 PT  2026-12-12 21:52:16,788 daemon INFO ground segment daemon up; policy={"launch_enabled": false, "max_wind_shear_ms": 30.0, "min_cash_reserve_usd": 1500000, "scrap_spent_stages": true, "scrap_below_health": 0.08, "debris_alert_t": 8.0, "market_poll_ticks": 20, "campaign_
+13:52:25 PT  2026/12/12 21:52:23 Listening on :80...
+13:53:40 PT  2026-12-12 21:53:39,563 daemon INFO EVENT t4127 [impact] Conjunction avoided at geo_ring: station-c5 (asm-38404) evaded 9.7 km/s pass (attitude dodge executed, 0% damage)
+14:00:39 PT  StreamableHTTP session manager shutting down
+14:01:57 PT  StreamableHTTP session manager started
+14:01:57 PT  2026-12-12 22:01:57,059 daemon INFO ground segment daemon up; policy={"launch_enabled": false, "max_wind_shear_ms": 30.0, "min_cash_reserve_usd": 1500000, "scrap_spent_stages": true, "scrap_below_health": 0.08, "debris_alert_t": 8.0, "market_poll_ticks": 20, "campaign_
+14:01:58 PT  2026-12-12 22:01:57,503 ingestor INFO hello tick=4326 epoch=9 latest_seq=5239
+14:07:20 PT  2026-12-12 22:07:19,767 daemon INFO batch scrap-dying-asm-38404 queued (1 actions)
+14:07:20 PT  2026-12-12 22:07:19,665 daemon WARNING scrapping asm-38404 at geo_ring (health 0.07)
+14:07:23 PT  2026-12-12 22:07:22,198 daemon INFO receipt OK: scrapped 'station-c5' (asm-38404) at geo_ring -> +0.5t metals, +0.2t structural_parts
+14:08:53 PT  2026-12-12 22:08:52,704 ingestor WARNING backfill failed: KeyError('stream_epoch')
+14:08:54 PT  2026-12-12 22:08:52,954 ingestor WARNING stream epoch reset 9 -> 10; rebootstrapping
+14:08:54 PT  2026-12-12 22:08:53,117 daemon WARNING cold-recovery resync requested (epoch_reset); taking one metered snapshot
+14:08:54 PT  2026-12-12 22:08:53,064 daemon ERROR LAUNCH HOLD set: stream epoch reset (epoch_reset); requalify flight software
+14:08:54 PT  2026-12-12 22:08:53,349 ingestor INFO hello tick=4485 epoch=10 latest_seq=5517
+14:09:05 PT  2026-12-12 22:09:03,903 ingestor WARNING backfill failed: KeyError('stream_epoch')
+14:09:05 PT  2026-12-12 22:09:04,109 ingestor INFO hello tick=4489 epoch=10 latest_seq=5521
+14:09:08 PT  2026-12-12 22:09:07,861 daemon INFO EVENT t4474 [mission_control] [MISSION CONTROL — Mission Control: Update Resource Recovery & Durable MCP Auto-Bound] Mission Control update recovery for Astro Ridge Company (co-36967): restored station-c5 at geo_ring to 100% health + $25,000 buffer credit after stream disconnect. Reconnect WS /ws/company/stream (reset after_seq=0 if stream_epoch changed). Also: Durable Intelligence API (di_* tools & isolated project prj_26248f28e115dc0f8ed7d86c) is now auto-bound directly inside https://space-race.durableintel.com/mcp and GET /v1/company/whoami!
+14:11:24 PT  StreamableHTTP session manager shutting down
+14:12:15 PT  2026-12-12 22:12:13,395 ingestor INFO hello tick=4565 epoch=10 latest_seq=5598
+14:12:15 PT  StreamableHTTP session manager started
+14:12:15 PT  2026-12-12 22:12:12,959 daemon INFO ground segment daemon up; policy={"launch_enabled": false, "max_wind_shear_ms": 30.0, "min_cash_reserve_usd": 1500000, "scrap_spent_stages": true, "scrap_below_health": 0.08, "debris_alert_t": 8.0, "market_poll_ticks": 20, "campaign_
+14:12:23 PT  Terminating session: None
+14:12:23 PT  Invalid Host header: arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io
+14:12:23 PT  Terminating session: None
+14:12:23 PT  Terminating session: None
+14:12:23 PT  Invalid Host header: arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io
+14:12:23 PT  Invalid Host header: arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io
+14:15:51 PT  2026-12-12 22:15:50,291 daemon INFO batch inbox-20261212T221547-20261212T221547Z-flightops-inbox-roundtrip queued (1 actions)
+14:15:51 PT  2026-12-12 22:15:50,080 inbox WARNING inbox 20261212T221547-20261212T221547Z-flightops-inbox-roundtrip.json: actions (requested by flightops (orchestrator session of 1yh): Prove the request -> Azure inbox -> receipt path end to end with an action that must be rejected.)
+14:15:54 PT  2026-12-12 22:15:52,570 daemon ERROR receipt FAIL: unknown assembly 'asm-does-not-exist'
+14:16:59 PT  Invalid Host header: arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io
+14:16:59 PT  Invalid Host header: arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io
+14:16:59 PT  Terminating session: None
+14:16:59 PT  Terminating session: None
+14:16:59 PT  Invalid Host header: arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io
+14:16:59 PT  Terminating session: None
+14:20:18 PT  2026-12-12 22:20:17,233 daemon WARNING cold-recovery resync requested (epoch_reset); taking one metered snapshot
+14:20:18 PT  2026-12-12 22:20:17,168 daemon ERROR LAUNCH HOLD set: stream epoch reset (epoch_reset); requalify flight software
+14:20:18 PT  2026-12-12 22:20:17,002 ingestor WARNING stream epoch reset 10 -> 11; rebootstrapping
+14:20:18 PT  2026-12-12 22:20:16,753 ingestor WARNING backfill failed: KeyError('stream_epoch')
+14:20:19 PT  2026-12-12 22:20:17,523 ingestor INFO hello tick=4751 epoch=11 latest_seq=5900
+14:20:29 PT  2026-12-12 22:20:28,102 ingestor WARNING backfill failed: KeyError('stream_epoch')
+14:20:29 PT  2026-12-12 22:20:28,306 ingestor INFO hello tick=4755 epoch=11 latest_seq=5904
+14:21:35 PT  StreamableHTTP session manager shutting down
+14:22:28 PT  StreamableHTTP session manager started
+14:22:28 PT  2026-12-12 22:22:26,692 daemon INFO ground segment daemon up; policy={"launch_enabled": false, "max_wind_shear_ms": 30.0, "min_cash_reserve_usd": 1500000, "scrap_spent_stages": true, "scrap_below_health": 0.08, "debris_alert_t": 8.0, "market_poll_ticks": 20, "campaign_
+14:22:28 PT  2026-12-12 22:22:27,095 ingestor INFO hello tick=4803 epoch=11 latest_seq=5952
+14:23:28 PT  Processing request of type ListToolsRequest
+14:23:28 PT  Terminating session: None
+14:23:28 PT  Terminating session: None
+14:23:28 PT  Terminating session: None
+14:23:28 PT  Terminating session: None
+14:23:31 PT  Terminating session: None
+14:23:53 PT  Processing request of type ListToolsRequest
+14:23:53 PT  Terminating session: None
+14:41:23 PT  Terminating session: None
+14:41:23 PT  Processing request of type ListToolsRequest
+14:41:23 PT  Terminating session: None
+14:41:23 PT  Terminating session: None
+14:41:23 PT  Terminating session: None
+14:41:25 PT  Terminating session: None
+14:45:48 PT  2026-12-12 22:45:47,354 ingestor INFO backfilled 66 packets
+14:45:48 PT  2026-12-12 22:45:47,594 ingestor WARNING stream epoch reset 11 -> 12; rebootstrapping
+14:45:49 PT  2026-12-12 22:45:48,149 ingestor INFO hello tick=5361 epoch=12 latest_seq=6626
+14:45:49 PT  2026-12-12 22:45:47,838 daemon WARNING cold-recovery resync requested (epoch_reset); taking one metered snapshot
+14:45:49 PT  2026-12-12 22:45:47,761 daemon ERROR LAUNCH HOLD set: stream epoch reset (epoch_reset); requalify flight software
+14:45:51 PT  2026-12-12 22:45:50,220 ingestor INFO hello tick=5362 epoch=12 latest_seq=6627
+14:45:51 PT  2026-12-12 22:45:50,000 ingestor INFO backfilled 67 packets
+14:54:18 PT  2026-12-12 22:54:17,553 inbox WARNING inbox 20261212T225413Z-flightops-sell-parts-test.json: actions (requested by flightops (orchestrator session of 1yh): First small resting sell order for leo_return structural parts: confirms the order path and shows how NEV treats goods held in a resting order.)
+14:54:18 PT  2026-12-12 22:54:17,747 daemon INFO batch inbox-20261212T225413Z-flightops-sell-parts-test queued (1 actions)
+14:54:21 PT  2026-12-12 22:54:20,151 daemon INFO receipt OK: queued SELL batch order ord-46203 @ leo_return: 5.00t structural_parts >= $5900.00/t (clears end-of-tick)
+14:55:31 PT  2026-12-12 22:55:30,088 inbox WARNING inbox 20261212T225526Z-flightops-sell-ladder.json: actions (requested by flightops (orchestrator session of 1yh): Offer the whole off-Earth stockpile as resting sell orders above book value; test order ord-46203 showed resting goods stay counted in NEV.)
+14:55:31 PT  2026-12-12 22:55:30,283 daemon INFO batch inbox-20261212T225526Z-flightops-sell-ladder queued (8 actions)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46300 @ leo_return: 108.00t metals >= $595.00/t (clears end-of-tick)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46297 @ leo_return: 26.70t structural_parts >= $6300.00/t (clears end-of-tick)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46299 @ leo_return: 1.30t avionics >= $36000.00/t (clears end-of-tick)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46298 @ leo_return: 1.00t avionics >= $31900.00/t (clears end-of-tick)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46295 @ leo_return: 20.00t structural_parts >= $4750.00/t (clears end-of-tick)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46296 @ leo_return: 20.00t structural_parts >= $5400.00/t (clears end-of-tick)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46302 @ geo_ring: 0.15t avionics >= $40000.00/t (clears end-of-tick)
+14:55:34 PT  2026-12-12 22:55:33,338 daemon INFO receipt OK: queued SELL batch order ord-46301 @ geo_ring: 1.00t structural_parts >= $9000.00/t (clears end-of-tick)
+14:56:42 PT  2026-12-12 22:56:40,105 inbox WARNING inbox 20261212T225637Z-flightops-dish-tariff-peering.json: actions (requested by flightops (orchestrator session of 1yh): Stop paying a rival $4.90 per pass for a GEO link we do not need, and offer our own Azores dish and pad to rivals for a fee.)
+14:56:42 PT  2026-12-12 22:56:40,297 daemon INFO batch inbox-20261212T225637Z-flightops-dish-tariff-peering queued (2 actions)
+14:56:43 PT  2026-12-12 22:56:42,676 daemon INFO receipt OK: updated Earth pad pad-co-36967-home tariff at 'earth_azores' (public_access=true, launch_fee=Some(4000.0), dish_peering_fee=Some(4.9))
+14:56:43 PT  2026-12-12 22:56:42,676 daemon INFO receipt OK: set auto-peering ceilings: relay <= $0/cmd, landing_pad <= $0/touchdown
+15:01:21 PT  2026-12-12 23:01:20,318 daemon INFO batch inbox-20261212T230117Z-flightops-reprice-avionics queued (2 actions)
+15:01:21 PT  2026-12-12 23:01:20,078 inbox WARNING inbox 20261212T230117Z-flightops-reprice-avionics.json: actions (requested by flightops (orchestrator session of 1yh): A rival posted 0.9 t avionics at $31,000 under our $31,900; move our first tonne to $30,500 so we stay first in line.)
+15:01:24 PT  2026-12-12 23:01:22,812 daemon INFO receipt OK: cancelled resting Sell order ord-46298 (1.00t avionics @ leo_return)
+15:01:24 PT  2026-12-12 23:01:22,812 daemon INFO receipt OK: queued SELL batch order ord-47072 @ leo_return: 1.00t avionics >= $30500.00/t (clears end-of-tick)
+15:10:24 PT  2026-12-12 23:10:22,752 daemon INFO batch inbox-20261212T231019Z-flightops-reprice-parts queued (3 actions)
+15:10:24 PT  2026-12-12 23:10:22,566 inbox WARNING inbox 20261212T231019Z-flightops-reprice-parts.json: actions (requested by flightops (orchestrator session of 1yh): A rival now asks $4,798 for 17.9 t of parts at leo_return; put 15 t of ours just under it so we are first in line for the next buyer lot, and keep the rest high.)
+15:10:26 PT  2026-12-12 23:10:25,248 daemon INFO receipt OK: queued SELL batch order ord-50190 @ leo_return: 11.70t structural_parts >= $6300.00/t (clears end-of-tick)
+15:10:26 PT  2026-12-12 23:10:25,248 daemon INFO receipt OK: queued SELL batch order ord-50189 @ leo_return: 15.00t structural_parts >= $4790.00/t (clears end-of-tick)
+15:10:26 PT  2026-12-12 23:10:25,248 daemon INFO receipt OK: cancelled resting Sell order ord-46297 (26.70t structural_parts @ leo_return)
+15:11:18 PT  2026-12-12 23:11:17,539 inbox WARNING inbox 20261212T231114Z-flightops-reprice-parts-2.json: actions (requested by flightops (orchestrator session of 1yh): The buyer has paid up to a $5,454 bid for parts; move our 11.7 t from $6,300 to $5,400, a level it has already met, and keep 5 t at $5,900 to test higher.)
+15:11:19 PT  2026-12-12 23:11:17,730 daemon INFO batch inbox-20261212T231114Z-flightops-reprice-parts-2 queued (2 actions)
+15:11:21 PT  2026-12-12 23:11:20,230 daemon INFO receipt OK: cancelled resting Sell order ord-50190 (11.70t structural_parts @ leo_return)
+15:11:21 PT  2026-12-12 23:11:20,230 daemon INFO receipt OK: queued SELL batch order ord-50537 @ leo_return: 11.70t structural_parts >= $5400.00/t (clears end-of-tick)

@@ -1,0 +1,46 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Stop paying a rival $4.90 per pass for a GEO link we do not need, and offer our own Azores dish and pad to rivals for a fee.",
+  "actions": [
+    {
+      "kind": "set_peering_policy",
+      "max_auto_relay_fee": 0.0,
+      "max_auto_pad_fee": 0.0
+    },
+    {
+      "kind": "set_earth_pad_tariff",
+      "spaceport_id": "earth_azores",
+      "public_access": true,
+      "launch_fee_usd": 4000.0,
+      "dish_peering_fee_usd": 4.9
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Cash was flat at $3,323,194.99 until tick 5480, then fell $50 by tick 5535; the tick-5361 snapshot shows geo_ring peered through co-36971 at $4.90. We have no assembly anywhere, so no link is needed. Rivals with public dishes show utility revenue on the leaderboard (co-36971 $2,553, co-36910 $53,513). Both actions are free and reversible. Raise the relay ceiling again before any launch.",
+  "urgency_ticks": 100,
+  "forwarded": {
+    "inbox_file": "20261212T225637Z-flightops-dish-tariff-peering.json",
+    "ts": "2026-12-12T22:56:39Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T225637Z-flightops-dish-tariff-peering",
+    "tick": 5622,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "set auto-peering ceilings: relay <= $0/cmd, landing_pad <= $0/touchdown",
+        "tick": 5623
+      },
+      {
+        "created_id": "pad-co-36967-home",
+        "ok": true,
+        "summary": "updated Earth pad pad-co-36967-home tariff at 'earth_azores' (public_access=true, launch_fee=Some(4000.0), dish_peering_fee=Some(4.9))",
+        "tick": 5623
+      }
+    ]
+  }
+}

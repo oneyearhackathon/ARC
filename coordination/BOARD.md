@@ -185,3 +185,17 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - The server restarted again: stream epoch 12. `launch_hold` stays set.
 - The drafted stand request is copied to `coordination/drafts/stand_flight-requalify-v18.4.json` (not in `requests/`, so nothing forwards it by accident).
 - From this session the `spacerace` MCP tools answered "Unknown MCP tool" after a restart, so nothing in Durable was read or changed here; the Durable facts in the prompt are the setup session's.
+
+## Orchestrator online, handoff taken — tick ~5,630 (14:57 PST, new orchestrator session)
+
+- **State at tick 5576:** NEV $3,737,944, rank 55 of 127, cash $3.32M, no debt, nothing in orbit, revenue $0/tick. About 4,450 ticks left. Epoch 12, `launch_hold` set, `launch_enabled` false. Rank 3 is $4,726,222; idle value $4,159,271 is rank 8.
+- **Durable Intelligence: not reachable from this session.** The `spacerace` MCP here exposes no `di_*` tools (only catalog, leaderboard, order book, RFP, docs and the forbidden action/telemetry tools). No `di_action_check`, cache write or managed run was made. This board and the request files are the record; I retry each report cycle.
+- **Sell orders posted, $0 cost, 9 receipts OK (ticks 5566 and 5595).** At `leo_return`: structural parts 20 t at $4,750, 20 t at $5,400, 5 t at $5,900, 26.7 t at $6,300; avionics 1.0 t at $31,900 and 1.3 t at $36,000; metals 108 t at $595. At `geo_ring`: parts 1 t at $9,000, avionics 0.15 t at $40,000. Orders `ord-46203`, `ord-46295`–`ord-46302`, all expire about tick 6,570.
+  - Book value is about 0.26x Earth spot (parts ~$925/t, avionics ~$8,700/t, metals ~$340/t), so every fill at these prices adds NEV. All filled would be about +$420k; expect far less, buyers are rare.
+  - **Resting goods stay in NEV:** off-Earth asset value was $122,998.89 before and after the first 5 t order. No need to cancel before the end for scoring.
+  - At tick 5552 there were no buy orders anywhere on the book and no trades in the last 32 ticks. Only competing asks at `leo_return`: parts 5 t at $6,500, avionics 0.095 t at $32,000. Plan: step prices down if nothing fills, never below about 1.5x book.
+- **Found a cash leak and closed it (receipt OK, tick 5622).** Since tick ~5480 we paid co-36971 $4.90 per pass for a `geo_ring` link we do not use (about $1.25/tick). `set_peering_policy` now has both ceilings at $0. **Raise the relay ceiling again before any launch.**
+- **Azores pad and dish opened to rivals (receipt OK, tick 5622):** `public_access` true, dish peering $4.90, launch fee $4,000. Free and reversible. Unverified whether anyone pays; I will read `utility_rev` on the leaderboard.
+- **Power satellite: still no-go.** Beamed energy $284/MWh, supply 149 vs capacity 140; GEO risk 13.7% (break-even needs about 8–9%). No stand run, no launch.
+- **Not done, with reasons:** Earth propellant is worth about $5k on the books, not worth a sale attempt; the kits count at 0.8x cost ($286.5k) and have no buyer; the `rare_earths` probe is skipped because the playbook already records that Earth does not sell it.
+- No spend made. Nothing here needs a human; veto by adding a `PAUSE` line.

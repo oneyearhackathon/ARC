@@ -1,0 +1,142 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Offer the whole off-Earth stockpile as resting sell orders above book value; test order ord-46203 showed resting goods stay counted in NEV.",
+  "actions": [
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 4750.0,
+      "quantity": 20.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 5400.0,
+      "quantity": 20.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 6300.0,
+      "quantity": 26.7,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 31900.0,
+      "quantity": 1.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 36000.0,
+      "quantity": 1.3,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "metals",
+      "side": "sell",
+      "limit_price": 595.0,
+      "quantity": 108.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "geo_ring",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 9000.0,
+      "quantity": 1.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "geo_ring",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 40000.0,
+      "quantity": 0.15,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Book value is about 0.26x Earth spot: parts ~$925/t, avionics ~$8,700/t, metals ~$340/t. Last trades: parts 11 t at $4,020 (t5390), avionics at $32,000 (t5231). Competing asks at leo_return at t5552: parts 5 t at $6,500, avionics 0.095 t at $32,000 and 0.9 t at $42,000, metals from $600. NEV at t5576 with 5 t resting: off-Earth assets unchanged to the cent ($122,998.89). Posting is free; fills pay a 50 bps fee.",
+  "urgency_ticks": 50,
+  "forwarded": {
+    "inbox_file": "20261212T225526Z-flightops-sell-ladder.json",
+    "ts": "2026-12-12T22:55:28Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T225526Z-flightops-sell-ladder",
+    "tick": 5594,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": "ord-46295",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46295 @ leo_return: 20.00t structural_parts >= $4750.00/t (clears end-of-tick)",
+        "tick": 5595
+      },
+      {
+        "created_id": "ord-46296",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46296 @ leo_return: 20.00t structural_parts >= $5400.00/t (clears end-of-tick)",
+        "tick": 5595
+      },
+      {
+        "created_id": "ord-46297",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46297 @ leo_return: 26.70t structural_parts >= $6300.00/t (clears end-of-tick)",
+        "tick": 5595
+      },
+      {
+        "created_id": "ord-46298",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46298 @ leo_return: 1.00t avionics >= $31900.00/t (clears end-of-tick)",
+        "tick": 5595
+      },
+      {
+        "created_id": "ord-46299",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46299 @ leo_return: 1.30t avionics >= $36000.00/t (clears end-of-tick)",
+        "tick": 5595
+      },
+      {
+        "created_id": "ord-46300",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46300 @ leo_return: 108.00t metals >= $595.00/t (clears end-of-tick)",
+        "tick": 5595
+      },
+      {
+        "created_id": "ord-46301",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46301 @ geo_ring: 1.00t structural_parts >= $9000.00/t (clears end-of-tick)",
+        "tick": 5595
+      },
+      {
+        "created_id": "ord-46302",
+        "ok": true,
+        "summary": "queued SELL batch order ord-46302 @ geo_ring: 0.15t avionics >= $40000.00/t (clears end-of-tick)",
+        "tick": 5595
+      }
+    ]
+  }
+}

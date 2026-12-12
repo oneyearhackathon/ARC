@@ -243,3 +243,11 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   - Order of work if it triggers: flight-software check against the live build, $2,000 stand run, image v5 for `clear_hold`, raise the relay peering ceiling, then the campaign.
 - Every other revenue idea checked and rejected with numbers: hauling parts to the `leo_return` buyer (about $160k back per $280k launch), flying the ComputeSat kit (dies in LEO in about 70 ticks), buying in orbit to resell (NEV values goods at about 16% of base price).
 - **Server build check at tick ~6,730 (free):** the live `/SKILL.md` now titles itself **v18.3** again (56 KB, like `spacerace-docs/SKILL-v18.3.md`) and does not list `body_mu_m3_s2`, the key whose absence destroyed Lifter-2 at tick 2020. Our `ascent.py` reads it with a fallback and the 35 tests pass, but this is the third build change today: **a $2,000 stand run is mandatory before any launch**, whatever the payback case says. `/docs/flight-vm` returned the web app's HTML from an unauthenticated curl, so the flight-VM spec was not compared.
+
+## Gain report — avionics sold (15:50 PST, orchestrator)
+
+- **tick 6822: NEV $4,120,066, rank 45 of 128.** Cash $3,794,960. No spend.
+- **All 2.3 t of avionics at `leo_return` sold at $33,250/t to co-38318 (tick 6802), about $76.5k** against a book value of about $12k. Both lots filled at the same clearing price, so the lot I had left at $33,000 earned as much as the one at $30,500.
+- Stockpile sales since handoff: about $373k parts, $76.5k avionics, $15k metals, $10.4k GEO scraps: about $475k cash for goods NEV had counted at roughly $95k.
+- Left to sell: 83 t metals at `leo_return` ($555, `ord-60097`) and 1.66 t at `geo_ring`. Parts there now trade at $2,914: we sold before the flood.
+- Beamed energy fell back to $297/MWh (supply 139 of 146). MEO launch case unchanged: no spend unless the trigger above fires.

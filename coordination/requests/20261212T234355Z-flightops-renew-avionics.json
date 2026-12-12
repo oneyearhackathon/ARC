@@ -1,0 +1,37 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Our 1.0 t avionics sell order at leo_return expired at tick 6735; post it again.",
+  "actions": [
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 30500.0,
+      "quantity": 1.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Watcher tick 6745: ord-47072 gone at its expiry tick with no trade reported. Rival asks: 0.09 t at $32,000. NEV counts avionics at leo_return at about $5,300/t. Free.",
+  "urgency_ticks": 100,
+  "forwarded": {
+    "inbox_file": "20261212T234355Z-flightops-renew-avionics.json",
+    "ts": "2026-12-12T23:43:57Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T234355Z-flightops-renew-avionics",
+    "tick": 6751,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": "ord-61359",
+        "ok": true,
+        "summary": "queued SELL batch order ord-61359 @ leo_return: 1.00t avionics >= $30500.00/t (clears end-of-tick)",
+        "tick": 6752
+      }
+    ]
+  }
+}

@@ -242,3 +242,29 @@ az containerapp revision deactivate --resource-group hack-rg --name arc-groundse
   a mounted volume (`GROUNDSEG_DB` pointing at it).
 - The spending freeze is baked into the image. Lifting it needs a new image and 1yh's
   approval.
+
+## Persistent database and policy (image v2, revision arc-groundseg--0000002)
+
+The app mounts the Azure Files share `arc-groundseg` (storage account `astroridgestdafa2e`,
+registered in `arc-env` as storage `arcdata`, mount option `nobrl`) at `/mnt/arc`:
+
+| Variable | Value | Why |
+| :- | :- | :- |
+| `GROUNDSEG_DB` | `/mnt/arc/groundseg.db` | database survives restarts |
+| `GROUNDSEG_DB_JOURNAL` | `DELETE` | WAL needs shared memory, which SMB shares lack |
+| `GROUNDSEG_POLICY` | `/mnt/arc/policy.json` | policy changes need no new image |
+
+Change the policy only with the owner's approval, then upload it and restart the revision:
+
+```bash
+az storage file upload --account-name astroridgestdafa2e --share-name arc-groundseg \
+  --source policy.json --path policy.json --account-key "$(az storage account keys list -g hack-rg -n astroridgestdafa2e --query '[0].value' -o tsv)"
+```
+
+When rolling out a new revision, deactivate the running one first and wait for zero
+replicas. A template update can reactivate an older revision for a few seconds, so list
+revisions afterwards and deactivate anything but the new one.
+
+A restart now resumes from the stored cursor. If the app was down for longer than the
+stream's 16-tick ring (about 40 s), the daemon takes one metered snapshot ($200-5,000) on
+reconnect.

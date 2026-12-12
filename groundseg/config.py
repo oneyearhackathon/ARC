@@ -25,6 +25,7 @@ DB_PATH = os.environ.get("GROUNDSEG_DB", str(ROOT / "data" / "groundseg.db"))
 # WAL needs shared memory, which network file shares (Azure Files) do not support;
 # set DELETE there.
 DB_JOURNAL = os.environ.get("GROUNDSEG_DB_JOURNAL", "WAL").upper()
+INBOX_DIR = Path(os.environ.get("GROUNDSEG_INBOX", str(ROOT / "data" / "inbox")))
 POLICY_PATH = Path(os.environ.get("GROUNDSEG_POLICY", str(ROOT / "data" / "policy.json")))
 CATALOG_PATH = ROOT / "data" / "catalog.json"
 

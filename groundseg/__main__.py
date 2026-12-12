@@ -1,4 +1,4 @@
-"""CLI: python -m groundseg {run|status|brief|twin|transfer}"""
+"""CLI: python -m groundseg {run|status|brief|twin|transfer|remote}"""
 import json
 import sys
 
@@ -105,6 +105,9 @@ def main():
         twin(args)
     elif cmd == "transfer":
         transfer(args)
+    elif cmd == "remote":
+        from . import remote
+        remote.main(args)
     else:
         sys.exit(__doc__)
 

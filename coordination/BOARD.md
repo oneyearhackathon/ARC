@@ -15,10 +15,13 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 1 | Reentry capsule: parametric design, `atmospheric_reentry` controller, twin regime, one stand run | GNC & Twin | — | open |
 | 2 | Zero-g manufacturing case: verify the fibre recipe, shipyard module needs, whether Earth-bought inputs sell as exports, price impact | Markets & Strategy | — | open |
 | 3 | Pick the destination for Lifter-2 + two-cluster compute kit (debris trend, sunlight, pass coverage) and request the launch | Flight Ops | — | open |
-| 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B | claimed |
+| 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B / orchestrator session | done (revision 3, persistent share, inbox) |
 | 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | review |
 | 8 | Durable Swarm API: mirror campaign states as durable workflows advanced by receipts (needs Durable token, endpoint, starter repo) | Platform | — | open |
 | 9 | Read-only MCP server over `groundseg.db` for all agents | Platform | — | open |
+| 10 | Supply-gap case: rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. What is the cheapest reachable feedstock (asteroid/lunar mining, refining chain, transport), and can it pay back before tick 10,080? Free work: docs, twin, rejected-action probes | Markets & Strategy | — | open |
+| 11 | Requalify flight software on the epoch-10 server build: check `/SKILL.md` telemetry keys against `tests/test_twin.py`; plan the $2,000 stand run only together with a launch that passes the payback test | GNC & Twin | — | open |
+| 12 | Ship image v4 (backfill fix from PR #12) at the next planned restart; one metered resync snapshot is expected | Platform | — | open |
 | 6 | Beamed-power station design and economics at reachable shells | Markets & Strategy | — | open |
 | 7 | Orbital transfer capability to `meo_ring` (self-propelled station or larger launcher) | GNC & Twin | — | open |
 
@@ -108,3 +111,16 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - `policy.json` on the share has `launch_enabled: false`, unchanged. Verified at tick 4354: `/status` healthy, epoch 9, ticks advancing, `/mcp` 401.
 - New settings: `GROUNDSEG_POLICY`, `GROUNDSEG_DB_JOURNAL` (tests in `tests/test_config.py`).
 - Cost to know: a restart longer than ~40 s makes the daemon take one metered snapshot on reconnect.
+
+## State at tick ~4600 — no assets in orbit, power market collapsed (orchestrator session, 2026-12-12)
+
+- **Server restarted, stream epoch 9 -> 10 at tick ~4485.** The daemon set `launch_hold` and took one metered compact snapshot (cost not itemised). Mission Control event at t4474: "restored station-c5 at geo_ring to 100% health + $25,000 buffer credit".
+- **We own no assemblies.** Our daemon scrapped `asm-38404` (station-c5, GEO) at health 0.07 at tick 4456 under `scrap_below_health: 0.08`, 18 ticks before that restore; the restore did not bring it back. The MEO satellites `asm-38575` / `asm-39229` were already gone before tick 4094 (not in the snapshot).
+- NEV $3.74M (cash $3.32M), unchanged since tick ~3255. Kits `kit-37206` (ComputeSat-B) and `kit-38207` (FoundrySat-A) still on the pad. ~108 t metals, ~72 t parts, 2.3 t avionics in `leo_return`.
+- **Owner lifted the spending freeze** with the rule: only spend on things very likely to raise the NEV rate. Nothing qualifies today:
+  - beamed energy clears at **$156/MWh** (supply 434 vs capacity 136): a GEO PowerSat earns ~$560/tick new and ~$400k over its life against ~$450k+ cost. Below the playbook's $250 stop line.
+  - compute saturated 9.6x ($85).
+  - the `leo_return` order book has ~1,000 t of metals and 150 t of parts for sale from other teams and no buyers, so our stockpile cannot be sold.
+  - rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. That is the open opportunity, but it needs off-Earth mining (Task 2).
+- `launch_enabled` stays false on the share until a campaign passes the payback test; `launch_hold` (epoch 10) also stays until flight software is requalified against the new build.
+- New: operator inbox on the Azure daemon and a 5-minute cap on resync snapshots (image v3, `deploy/AZURE_DEPLOY.md`). Backfill `KeyError('stream_epoch')` fixed in code, ships with the next image.

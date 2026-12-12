@@ -5,6 +5,18 @@ Ops next (the Azure-hosted orchestrator). Read this before spending anything. Nu
 observed in the live sim unless marked as an estimate. The raw log is in
 `coordination/BOARD.md`.
 
+## Update at tick ~4650 (2026-12-12) — read this first
+
+The holdings below are out of date. Now: **no assemblies in orbit and no revenue.**
+`asm-38404` (GEO) was scrapped by the daemon at health 0.07 at tick 4456; the MEO
+satellites were gone before tick 4094. NEV $3.74M, cash $3.32M, kits `kit-37206` and
+`kit-38207` still on the pad, ~108 t metals / ~72 t parts / 2.3 t avionics in `leo_return`
+(nobody is buying metals or parts there). Beamed energy clears at **$156/MWh** (3.2x
+oversupplied), compute $85 (9.6x): the PowerSat recipe below no longer pays back. Rare
+metals ($105k/t) and zero-g manufacturing ($175k/t) have **zero world supply**. The server
+restarted at tick ~4485 (stream epoch 10); `launch_hold` is set until flight software is
+requalified. The board's "State at tick ~4600" note has the numbers.
+
 ## Where we stand (tick 3255)
 
 | | |

@@ -47,3 +47,12 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - The epoch-reset launch hold fired at tick 2426 and held c8 on the pad; server was still v18.3, hold cleared by hand without a new stand run.
 - Lesson: move stage leftovers and fuel the satellite in the same tick the tanker arrives; `launch_transit` pulls the missing propellant from node inventory itself. Waiting ~70 ticks boiled off 2 t and left 11 t unused on the tanker.
 - Stockpile at `leo_return`: ~86 t metals, ~57 t structural parts. Spending frozen again (`launch_enabled: false`).
+
+## Flight Ops log — ticks 2890–3050
+
+- Owner approved one more MEO satellite (~$560k). Kit flight c9 succeeded (PowerSat-M1 asm-39229 in `leo_return`, 4.8 t fuel aboard).
+- **LOSS, tick 3013:** tanker flight c10 (flt-39240) broke up at Max-Q (54.1 kPa > 54.0) at T+167 s. Telemetry shows ~11% low thrust and mass flow from lift-off (g 1.0 vs 1.2), i.e. one of nine engines out or a worn reused core (build price had crept $112k -> $135k over five reuses). The twin reproduces it with `thrust_disp=0.889`; our ascent guidance only survives down to ~0.93 at 13.4 t payload. Lost ~$310k (lifter, propellant, cargo). No recovered core left in stock.
+- **MEO is now a debris field:** `meo_ring` went from 0.3 t / 7% to ~29 t / 66% around tick 2930. asm-38575 fell from 0.94 to 0.23 health in 100 ticks. GEO (1.9 t / 3.6%) is currently the cleanest Earth shell that couples for beaming.
+- Daemon scrapped asm-38334 at 0.29 health while it still earned; `scrap_below_health` is now 0.08.
+- Beamed energy: $376/MWh, world supply 54.5 MWh/tick.
+- Spending frozen (`launch_enabled: false`). asm-39229 needs ~7.7 t more hydrolox in `leo_return` to reach GEO.

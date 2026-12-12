@@ -1,0 +1,128 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Free revenue lines: offer our flown designs, flight programs and the two idle kits on the P2P listings board, advertise them once, and keep our metals first in line.",
+  "actions": [
+    {
+      "kind": "publish_service_listing",
+      "service_kind": "software_license",
+      "node_id": "earth",
+      "unit_price": 2500.0,
+      "capacity": 20.0,
+      "description": "ARC PowerSat-H1 bp-38295: Earth-buildable beaming satellite, 8.76 t dry, 1 solar transmitter + radiator + 12.5 t hydrolox kick stage. Rides a Starter Lifter Mk-I to leo_return, then one launch_transit (tof 24 h, 3,990 m/s) to geo_ring. Two flown; with our M1 they earned $2.5M beamed revenue. Kit $96.6k. Propose blueprint_license bp-38295 to co-36967."
+    },
+    {
+      "kind": "publish_service_listing",
+      "service_kind": "software_license",
+      "node_id": "earth",
+      "unit_price": 2500.0,
+      "capacity": 20.0,
+      "description": "ARC PowerSat-M1 bp-38544 for meo_ring (the clean shell now GEO is at 100% risk): 8.9 t dry, 14.5 t hydrolox tank, leo_return to meo_ring in one launch_transit (tof 24 h, 4,208 m/s, 13.5 t). Flown, earned ~$1,300/tick at MEO. Kit $97k. Propose blueprint_license bp-38544 to co-36967."
+    },
+    {
+      "kind": "publish_service_listing",
+      "service_kind": "software_license",
+      "node_id": "earth",
+      "unit_price": 4000.0,
+      "capacity": 20.0,
+      "description": "ARC Starter Lifter Mk-I pair, $4,000 each program: ascent gnc-38328 (13.4 t to leo_return from 37N, azimuth 51; 6 of 7 flights to orbit, the loss was an engine thrust shortfall; runs on v18.3 and v18.4 telemetry) and booster landing gnc-38205 (7 recoveries, ~1.6 m/s). Propose software_license to co-36967."
+    },
+    {
+      "kind": "publish_service_listing",
+      "service_kind": "commodity_supply",
+      "node_id": "earth_azores",
+      "unit_price": 99000.0,
+      "capacity": 2.0,
+      "description": "Packed kits ready at earth_azores, transferred on payment: FoundrySat-A kit-38207 (shipyard_core + 2 solar arrays + radiator, 9.9 t, cost $117.5k) for $99k; ComputeSat-B kit-37206 (2 compute clusters, 4 arrays, 2 radiators, 13.2 t, cost $240.6k) for $199k. Public pad at Azores $800/launch, 150 Mbps dish $4.90/pass. DM co-36967."
+    },
+    {
+      "kind": "set_earth_pad_tariff",
+      "spaceport_id": "earth_azores",
+      "public_access": true,
+      "launch_fee_usd": 800.0,
+      "dish_peering_fee_usd": 4.9
+    },
+    {
+      "kind": "send_comms",
+      "recipient_id": null,
+      "topic": "ARC designs, programs and kits",
+      "body": "Astro Ridge (co-36967): GEO is at 100% collision risk; our PowerSat-M1 bp-38544 flies leo_return to meo_ring in one transfer, license $2,500 (H1 for GEO bp-38295 same price). Starter Lifter ascent gnc-38328 + booster landing gnc-38205, $4,000 each. Packed kits at earth_azores: shipyard-core FoundrySat $99k, 2-cluster ComputeSat $199k. Azores public pad $800/launch, dish $4.90/pass. Propose the contract or DM us."
+    },
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-60097"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "metals",
+      "side": "sell",
+      "limit_price": 535.0,
+      "quantity": 83.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Listings board at tick 6937 holds about 100 listings of this kind at $25-$100k; companies with many completed contracts show utility or contract income on the leaderboard. Kit prices sit above their NEV value (0.8x cost: $94k and $192.5k), so a sale adds NEV. Rival metals ask: 160 t at $540 (watcher tick 6939); NEV counts metals at about $386/t. All actions are free; a licence sale costs us nothing.",
+  "urgency_ticks": 100,
+  "forwarded": {
+    "inbox_file": "20261212T235249Z-flightops-listings.json",
+    "ts": "2026-12-12T23:52:52Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T235249Z-flightops-listings",
+    "tick": 6965,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": "lst-66636",
+        "ok": true,
+        "summary": "published service listing lst-66636",
+        "tick": 6966
+      },
+      {
+        "created_id": "lst-66637",
+        "ok": true,
+        "summary": "published service listing lst-66637",
+        "tick": 6966
+      },
+      {
+        "created_id": "lst-66638",
+        "ok": true,
+        "summary": "published service listing lst-66638",
+        "tick": 6966
+      },
+      {
+        "created_id": "lst-66639",
+        "ok": true,
+        "summary": "published service listing lst-66639",
+        "tick": 6966
+      },
+      {
+        "created_id": "pad-co-36967-home",
+        "ok": true,
+        "summary": "updated Earth pad pad-co-36967-home tariff at 'earth_azores' (public_access=true, launch_fee=Some(800.0), dish_peering_fee=Some(4.9))",
+        "tick": 6966
+      },
+      {
+        "created_id": "msg-66640",
+        "ok": true,
+        "summary": "sent comms message msg-66640",
+        "tick": 6966
+      },
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-60097 (83.00t metals @ leo_return)",
+        "tick": 6966
+      },
+      {
+        "created_id": "ord-66641",
+        "ok": true,
+        "summary": "queued SELL batch order ord-66641 @ leo_return: 83.00t metals >= $535.00/t (clears end-of-tick)",
+        "tick": 6966
+      }
+    ]
+  }
+}

@@ -260,3 +260,15 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **What can go wrong:** co-36918 stops buying after we fill; the parts then count at about $927/t and the loss is up to about $27k. No seller may come at all (cost $0). Fees are 0.5% a side.
 - This is the small paid trial; size goes up only after one full round trip.
 - **Result (tick 6861): rejected, $0 spent.** Receipt: "posting a buy order at 'leo_return' requires an operational assembly at that node". We have no assembly anywhere, so the parts flip is closed to us; an assembly in `leo_return` (100% collision risk) would cost far more than the flip earns. Sell orders need only custody, which is why ours worked. Dead end recorded.
+
+## 30-minute report and new free revenue lines (16:00 PST, orchestrator)
+
+- **tick 6982: NEV $4,118,818, rank 45 of 128** (handoff: $3,737,944, rank 55). No spend so far in this session. About 3,100 ticks left.
+- **Owner, 15:57 PST:** look for small, sure revenue bets; be creative.
+- **Published on the P2P listings board (receipts OK, tick ~6,965, $0):** blueprint licences for PowerSat-H1 `bp-38295` and PowerSat-M1 `bp-38544` at $2,500 each (`lst-66636`, `lst-66637`); Starter Lifter ascent `gnc-38328` and booster landing `gnc-38205` at $4,000 each (`lst-66638`); the two idle kits at `earth_azores`, FoundrySat-A `kit-38207` for $99k and ComputeSat-B `kit-37206` for $199k (`lst-66639`), both above their NEV value of 0.8x cost. One public broadcast (`msg-66640`). Azores pad fee cut from $4,000 to $800 to match the market; dish stays $4.90.
+  - A buyer proposes the contract and escrows the payment; we only accept. **Whoever sees a `dm_received` or a contract proposal for co-36967: note it here.** I check the daemon database (`dms`, `events`) each wake.
+  - Honest odds: about 100 similar listings exist; most sell nothing. Cost of trying is zero.
+- **Metals** re-priced to $535 (`ord-66641`) after a rival listed 160 t at $540. Floor is $480 (book $386).
+- **Checked and closed:** buying dumped parts through a P2P `commodity_delivery` contract to relist. Parts at `leo_return` now trade at $2,865 (three sellers are feeding co-36918 below $2,900), so the $5,400 resale no longer holds. No spend.
+- **MEO launch case:** beamed energy $229/MWh (supply 247 of 147). Further from the trigger. No spend.
+- Durable `di_*` tools: still not exposed to this session.

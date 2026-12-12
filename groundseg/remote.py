@@ -28,7 +28,7 @@ SHARE = os.environ.get("ARC_STORAGE_SHARE", "arc-groundseg")
 GROUP = os.environ.get("ARC_RESOURCE_GROUP", "hack-rg")
 LOCAL_DB = config.ROOT / "data" / "remote.db"
 REQUESTS = config.ROOT / "coordination" / "requests"
-INBOX_KINDS = ("campaign", "actions", "snapshot", "stand_flight", "stand_autonomy")
+INBOX_KINDS = ("campaign", "actions", "snapshot", "stand_flight", "stand_autonomy", "clear_hold")
 
 
 def _az(*args):

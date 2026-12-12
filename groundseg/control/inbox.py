@@ -7,6 +7,7 @@ picks it up on the next telemetry pulse, moves it to `done/` and writes the outc
     {"kind": "actions",   "actions": [...]}            # one batch, receipts in the result
     {"kind": "snapshot",  "full": false}               # one METERED telemetry pull
     {"kind": "stand_flight" | "stand_autonomy", "body": {...}}   # METERED, never retried
+    {"kind": "clear_hold", "evidence": "stand run / build check that requalifies flight software"}
 
 Campaigns still wait for launch_enabled and launch_hold. A request is recorded as taken
 before any metered call, so a crash cannot repeat it.
@@ -20,7 +21,7 @@ from .. import config, hitl
 from ..db import redact
 
 log = logging.getLogger("inbox")
-KINDS = ("campaign", "actions", "snapshot", "stand_flight", "stand_autonomy")
+KINDS = ("campaign", "actions", "snapshot", "stand_flight", "stand_autonomy", "clear_hold")
 PARTIAL_UPLOAD_S = 60     # an unparsable file younger than this may still be uploading
 
 
@@ -63,6 +64,13 @@ class Inbox:
             c = self.d.new_campaign(**req.get("params", {}))
             return {"ok": True, "campaign_id": c["id"], "tick": tick,
                     "note": "runs when launch_enabled is true and launch_hold is clear"}
+        if kind == "clear_hold":
+            if not str(req.get("evidence") or "").strip():
+                return {"ok": False, "error": "clear_hold needs evidence of requalification"}
+            was = self.d.db.kv_get("launch_hold")
+            self.d.db.kv_set("launch_hold", None)
+            log.warning("LAUNCH HOLD cleared (was: %s); evidence: %s", was, req["evidence"])
+            return {"ok": True, "cleared": was, "tick": tick}
         if kind == "actions":
             key = req.get("idempotency_key") or f"inbox-{f.stem}"
             if not self.d.enqueue(key, req["actions"], "cb_inbox", {"file": f.name}):

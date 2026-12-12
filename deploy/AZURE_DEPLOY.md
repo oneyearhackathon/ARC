@@ -254,7 +254,8 @@ registered in `arc-env` as storage `arcdata`, mount option `nobrl`) at `/mnt/arc
 | `GROUNDSEG_DB_JOURNAL` | `DELETE` | WAL needs shared memory, which SMB shares lack |
 | `GROUNDSEG_POLICY` | `/mnt/arc/policy.json` | policy changes need no new image |
 
-Change the policy only with the owner's approval, then upload it and restart the revision:
+Change the policy only within the owner's spending rule, then upload it. The daemon re-reads
+the file on every telemetry pulse, so no restart is needed (check `launch_enabled` on `/status`):
 
 ```bash
 az storage file upload --account-name astroridgestdafa2e --share-name arc-groundseg \
@@ -273,7 +274,7 @@ reconnect, at most one per 5 minutes.
 
 `GROUNDSEG_INBOX=/mnt/arc/inbox`. To hand the daemon work, upload one JSON file per request
 (format in `groundseg/control/inbox.py`: `campaign`, `actions`, `snapshot`, `stand_flight`,
-`stand_autonomy`). The daemon takes it on the next pulse and moves it to `inbox/done/`
+`stand_autonomy`, and from image v5 `clear_hold`). The daemon takes it on the next pulse and moves it to `inbox/done/`
 with the outcome under `"result"`; `actions` results gain receipts once they settle.
 `snapshot` and stand runs are metered and run exactly once per file name.
 

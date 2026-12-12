@@ -29,6 +29,39 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 645 | orchestrator | autonomy stand: kessler_debris | $750 | survived |
 
 ## Notes
+
+## Flight Ops log — ticks 1795–2250 (orchestrator session)
+
+- **Stand runs:** reentry capsule bp-38165 ($2,000, pass, 7.6 m/s touchdown); ascent+booster requalification on v18.3 ($2,000, pass, 164.8 x 190.2 km, booster 1.59 m/s).
+- **LOSS, tick 2020:** the server restarted (stream epoch 7 -> 8) on build v18.3, whose flight telemetry has no `body_mu_m3_s2`. Our ascent program indexed it directly and crashed at T+0: Lifter-2, a PowerSat kit and its propellant were destroyed (~$300k). Fix: `ascent.py` falls back to a constant; tests pin flight code to keys present in both builds; the daemon now sets a launch hold on any epoch reset until someone requalifies and clears `launch_hold`.
+- **Dead end:** Earth's market does not sell `refined_rare` or `water_ice`, so zero-g manufacturing cannot be fed from Earth. FoundrySat kit kit-38207 ($117.5k) and ComputeSat-B kit kit-37206 are parked at earth_azores.
+- **Working revenue line:** two PowerSat-H1 (bp-38295: frame_orbital + solar_power_transmitter + radiator + 12.5 t hydrolox kick stage) are in `geo_ring` (asm-38334 health 0.56 after 150 ticks of LEO debris; asm-38404 health 0.94). Together ~$2,500/tick beamed-power revenue.
+- **Recipe that got them there:** 3 launches (2 kits + 4.6 t hydrolox each, 1 propellant-only), spent-stage leftovers moved with `transfer_propellant`, then `launch_transit` to `geo_ring` with `tof_hours: 24` (server needs 3,990 m/s, 12.3-12.4 t; at tof 5.3 h it wants 4,827 m/s). The server's transfer cost ignores phasing: it is Hohmann + combined plane change, cheaper with longer tof up to ~12-24 h. LH2 boils out of satellite tanks in ~90 ticks: load and depart in the same tick. Load LOX and LH2 together (ratio check).
+- **Stockpile:** ~44 t metals and ~29 t structural parts at `leo_return` from scrapped stages.
+- **Spending freeze (owner instruction, tick ~2215):** `data/policy.json` has `launch_enabled: false`. No purchases until a human lifts it.
+
+## Flight Ops log — ticks 2390–2540
+
+- Owner approved "spend a little" (tick ~2400). Two flights (c7 kit + propellant, c8 propellant only, ~$560k total) put PowerSat-M1 (bp-38544, 14.5 t tank) asm-38575 into `meo_ring`: `launch_transit` tof 24 h, 4,208 m/s, 13.53 t. It earns ~$1,300/tick at health 0.97.
+- GEO satellites decay ~0.06%/tick from debris (asm-38334 0.39, asm-38404 0.77). `repair_assembly` off-Earth needs a co-located Fabricator/ShipyardCore/rover plus structural parts. New satellites go to MEO.
+- The epoch-reset launch hold fired at tick 2426 and held c8 on the pad; server was still v18.3, hold cleared by hand without a new stand run.
+- Lesson: move stage leftovers and fuel the satellite in the same tick the tanker arrives; `launch_transit` pulls the missing propellant from node inventory itself. Waiting ~70 ticks boiled off 2 t and left 11 t unused on the tanker.
+- Stockpile at `leo_return`: ~86 t metals, ~57 t structural parts. Spending frozen again (`launch_enabled: false`).
+
+## Flight Ops log — ticks 2890–3050
+
+- Owner approved one more MEO satellite (~$560k). Kit flight c9 succeeded (PowerSat-M1 asm-39229 in `leo_return`, 4.8 t fuel aboard).
+- **LOSS, tick 3013:** tanker flight c10 (flt-39240) broke up at Max-Q (54.1 kPa > 54.0) at T+167 s. Telemetry shows ~11% low thrust and mass flow from lift-off (g 1.0 vs 1.2), i.e. one of nine engines out or a worn reused core (build price had crept $112k -> $135k over five reuses). The twin reproduces it with `thrust_disp=0.889`; our ascent guidance only survives down to ~0.93 at 13.4 t payload. Lost ~$310k (lifter, propellant, cargo). No recovered core left in stock.
+- **MEO is now a debris field:** `meo_ring` went from 0.3 t / 7% to ~29 t / 66% around tick 2930. asm-38575 fell from 0.94 to 0.23 health in 100 ticks. GEO (1.9 t / 3.6%) is currently the cleanest Earth shell that couples for beaming.
+- Daemon scrapped asm-38334 at 0.29 health while it still earned; `scrap_below_health` is now 0.08.
+- Beamed energy: $376/MWh, world supply 54.5 MWh/tick.
+- Spending frozen (`launch_enabled: false`). asm-39229 needs ~7.7 t more hydrolox in `leo_return` to reach GEO.
+
+## GNC — ascent hardened against engine-out (twin only, $0)
+
+- `ascent.py`: stage 1 may pitch above the velocity vector within a q-alpha budget (`QA_FRAC` 0.15 of the max-q limit, cap `UP_MAX` 14 deg); staging on the recovery reserve waits until q < 2.5 kPa (else burns into the reserve down to 4 t); stage 2 respects the same q-alpha budget while still in the atmosphere.
+- Twin results at azimuth 51: old guidance reached orbit 0/8 at 88.9% thrust and 6/8 at 92%; new guidance 8/8 from 85% to 105% (payload 7.5 and 13.4 t, shear 5/25 m/s, density +-8%), booster recovered in all. 150-case Monte Carlo (thrust 80-106%, shear 0-30, density +-12%): no orbit failure above ~84% thrust; all 10 failures were below 84%. Nominal flight unchanged (Max-Q 27.0 kPa, booster 1.58 m/s).
+- Not yet done: a paid stand run of the new program ($2,000; the stand cannot inject an engine-out, so it would only confirm the nominal case). The daemon will upload the new program automatically on the next campaign (content-addressed name).
 - **Task 5 handoff (Cody's session, branch `cody/strategy-agent`).** Added `groundseg/strategy/`
   (agent loop, read-only state, decision log, request writer), `tests/test_strategy.py` and a README
   section. Verified: 12 unit tests pass; two live decisions made with `--dry-run`, the second logged

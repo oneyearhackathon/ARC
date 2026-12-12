@@ -2,6 +2,10 @@
 
 Standalone ground segment for Space Race, built on the raw REST + WebSocket API.
 
+**New here (human or agent)? Read in this order:** `CLAUDE.md` (rules), then
+`docs/NEV_PLAYBOOK.md` (what earns, what lost money, current holdings, starting checklist),
+then `coordination/BOARD.md` (live log) and `docs/ORCHESTRATOR.md` (orchestrator brief).
+
 ```
 groundseg/
   client.py          REST client (keep-alive, gzip, ICD retry rules, idempotency keys)
@@ -14,6 +18,7 @@ groundseg/
   hitl.py            metered qualification-stand wrapper (never retried, always persisted)
   ops.py             manual action submission with action log + receipt wait
   control/daemon.py  fast loop: receipts, fleet watchdog, launch campaigns, market polling
+  control/meo_batch.py  sequences a batch of power-satellite flights and their orbit transfers
 spacerace-docs/      offline ICDs
 data/                catalog, blueprint, policy.json, groundseg.db (gitignored)
 ```

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1360" height="1329.0" viewBox="0 0 1360 1329.0" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif">
+<defs><symbol id="ic-brand-anthropic" viewBox="0 0 24 24"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></symbol><symbol id="ic-brand-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol><marker id="ah" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A6675"/></marker><marker id="ahx" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#84181A"/></marker></defs>
+<rect width="1360" height="1329.0" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="27" font-weight="700" fill="#343434">ARC ground segment</text>
+<text x="40" y="68" font-size="16" fill="#5A6675">Claude agents propose; one daemon on Azure acts; every action leaves a receipt.</text>
+<rect x="40" y="78" width="88" height="4" fill="#84181A"/>
+<g transform="translate(40,96)">
+<rect x="316" y="304.0" width="968" height="607.0" rx="16" ry="16" fill="#F5FAFE" stroke="#0078D4" stroke-width="2.4" stroke-dasharray="10 6"/>
+<rect x="-4" y="304.0" width="328" height="607.0" rx="16" ry="16" fill="#F7F8FA" stroke="#9AA4B2" stroke-width="2.4" stroke-dasharray="10 6"/>
+<path d="M276,467.5 L298.0,467.5 L298.0,133.0 L276,133.0" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M160.0,394.0 L160.0,260.0 L480.0,260.0 L480.0,234.0" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M276,485.5 L364,485.5" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M596,476.5 L684,476.5" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M800.0,394.0 L800.0,260.0 L1120.0,260.0 L1120.0,234.0" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M1236,142.0 L1258.0,142.0 L1258.0,476.5 L1236,476.5" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M1120.0,559.0 L1120.0,659.0" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M364,740.0 L276,740.0" fill="none" stroke="#5A6675" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M160.0,821.0 L160.0,846.0 L800.0,846.0 L800.0,821.0" fill="none" stroke="#84181A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 6" marker-end="url(#ahx)"/>
+<rect x="280.5" y="219.25" width="35.0" height="30" rx="5" ry="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="298.0" y="239.25" font-size="13.5" fill="#5A6675" text-anchor="middle">git</text>
+<rect x="325.0" y="245.0" width="98.0" height="30" rx="5" ry="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="374.0" y="265.0" font-size="13.5" fill="#5A6675" text-anchor="middle">action check</text>
+<rect x="619.0" y="461.5" width="42.0" height="30" rx="5" ry="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="640.0" y="481.5" font-size="13.5" fill="#5A6675" text-anchor="middle">poll</text>
+<rect x="928.5" y="245.0" width="63.0" height="30" rx="5" ry="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="960.0" y="265.0" font-size="13.5" fill="#5A6675" text-anchor="middle">actions</text>
+<rect x="1230.0" y="264.25" width="56.0" height="30" rx="5" ry="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="1258.0" y="284.25" font-size="13.5" fill="#5A6675" text-anchor="middle">events</text>
+<rect x="1099.0" y="594.0" width="42.0" height="30" rx="5" ry="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="1120.0" y="614.0" font-size="13.5" fill="#5A6675" text-anchor="middle">logs</text>
+<rect x="441.5" y="831.0" width="77.0" height="30" rx="5" ry="5" fill="#FFFFFF" opacity="0.96"/>
+<text x="480.0" y="851.0" font-size="13.5" fill="#5A6675" text-anchor="middle">decisions</text>
+<rect x="331" y="318.0" width="228.4" height="32" fill="#F5FAFE"/>
+<text x="338" y="342.0" font-size="20" font-weight="700" fill="#0078D4">Azure</text>
+<text x="418.0" y="342.0" font-size="14" fill="#5A6675">hack-rg, westus3</text>
+<rect x="11" y="320.0" width="89.6" height="30" fill="#F7F8FA"/>
+<text x="18" y="342.0" font-size="18" font-weight="700" fill="#9AA4B2">Laptops</text>
+<rect x="44" y="50.0" width="232" height="184" rx="10" ry="10" fill="#FFFFFF" stroke="#D3D8E0" stroke-width="1.8"/>
+<use xlink:href="#ic-brand-github" x="140.0" y="79.0" width="40" height="40" fill="#181717"/>
+<text x="160.0" y="156.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">GitHub repo</text>
+<text x="160.0" y="178.0" font-size="14" fill="#5A6675" text-anchor="middle">board, request files,</text>
+<text x="160.0" y="197.0" font-size="14" fill="#5A6675" text-anchor="middle">exported logs</text>
+<rect x="364" y="50.0" width="232" height="184" rx="10" ry="10" fill="#FFFFFF" stroke="#D3D8E0" stroke-width="1.8"/>
+<rect x="460.0" y="68.0" width="40" height="40" rx="8" fill="#4285F4" opacity="0.12"/>
+<text x="480.0" y="95.0" font-size="18" font-weight="700" fill="#4285F4" text-anchor="middle">DI</text>
+<text x="480.0" y="145.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Durable</text>
+<text x="480.0" y="167.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Intelligence</text>
+<text x="480.0" y="189.0" font-size="14" fill="#5A6675" text-anchor="middle">undertaking, 5 rules,</text>
+<text x="480.0" y="208.0" font-size="14" fill="#5A6675" text-anchor="middle">audit trace</text>
+<rect x="1004" y="50.0" width="232" height="184" rx="10" ry="10" fill="#FFFFFF" stroke="#D3D8E0" stroke-width="1.8"/>
+<rect x="1100.0" y="79.0" width="40" height="40" rx="8" fill="#4285F4" opacity="0.12"/>
+<text x="1120.0" y="106.0" font-size="18" font-weight="700" fill="#4285F4" text-anchor="middle">SR</text>
+<text x="1120.0" y="156.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Space Race server</text>
+<text x="1120.0" y="178.0" font-size="14" fill="#5A6675" text-anchor="middle">actions API, WebSocket</text>
+<text x="1120.0" y="197.0" font-size="14" fill="#5A6675" text-anchor="middle">stream</text>
+<rect x="44" y="394.0" width="232" height="165" rx="10" ry="10" fill="#FFFFFF" stroke="#D3D8E0" stroke-width="1.8"/>
+<use xlink:href="#ic-brand-anthropic" x="140.0" y="412.0" width="40" height="40" fill="#191919"/>
+<text x="160.0" y="489.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Orchestrator</text>
+<text x="160.0" y="511.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">agent</text>
+<text x="160.0" y="533.0" font-size="14" fill="#5A6675" text-anchor="middle">Claude Code, Flight Ops</text>
+<circle cx="256" cy="414.0" r="14" fill="#343434"/>
+<text x="256" y="419.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="44" y="659.0" width="232" height="162" rx="10" ry="10" fill="#FFFFFF" stroke="#D3D8E0" stroke-width="1.8"/>
+<use xlink:href="#ic-brand-anthropic" x="140.0" y="677.0" width="40" height="40" fill="#191919"/>
+<text x="160.0" y="754.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Strategy agent</text>
+<text x="160.0" y="776.0" font-size="14" fill="#5A6675" text-anchor="middle">Claude Fable 5.2, each</text>
+<text x="160.0" y="795.0" font-size="14" fill="#5A6675" text-anchor="middle">minute</text>
+<rect x="364" y="394.0" width="232" height="165" rx="10" ry="10" fill="#FCFDFF" stroke="#D3D8E0" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="460.0" y="423.0" width="40" height="40" rx="8" fill="#0078D4" opacity="0.12"/>
+<text x="480.0" y="450.0" font-size="18" font-weight="700" fill="#0078D4" text-anchor="middle">OI</text>
+<text x="480.0" y="500.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Operator inbox</text>
+<text x="480.0" y="522.0" font-size="14" fill="#5A6675" text-anchor="middle">Azure Files share</text>
+<circle cx="576" cy="414.0" r="14" fill="#343434"/>
+<text x="576" y="419.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="684" y="394.0" width="232" height="165" rx="10" ry="10" fill="#FCFDFF" stroke="#D3D8E0" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="780.0" y="413.5" width="40" height="40" rx="8" fill="#0078D4" opacity="0.12"/>
+<text x="800.0" y="440.5" font-size="18" font-weight="700" fill="#0078D4" text-anchor="middle">CD</text>
+<text x="800.0" y="490.5" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Control daemon</text>
+<text x="800.0" y="512.5" font-size="14" fill="#5A6675" text-anchor="middle">1 s loop, the only sim</text>
+<text x="800.0" y="531.5" font-size="14" fill="#5A6675" text-anchor="middle">writer</text>
+<circle cx="896" cy="414.0" r="14" fill="#343434"/>
+<text x="896" y="419.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="1004" y="394.0" width="232" height="165" rx="10" ry="10" fill="#FCFDFF" stroke="#D3D8E0" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="1100.0" y="413.5" width="40" height="40" rx="8" fill="#0078D4" opacity="0.12"/>
+<text x="1120.0" y="440.5" font-size="18" font-weight="700" fill="#0078D4" text-anchor="middle">SI</text>
+<text x="1120.0" y="490.5" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Stream ingestor</text>
+<text x="1120.0" y="512.5" font-size="14" fill="#5A6675" text-anchor="middle">events into SQLite on the</text>
+<text x="1120.0" y="531.5" font-size="14" fill="#5A6675" text-anchor="middle">share</text>
+<circle cx="1216" cy="414.0" r="14" fill="#343434"/>
+<text x="1216" y="419.0" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="364" y="659.0" width="232" height="162" rx="10" ry="10" fill="#FCFDFF" stroke="#D3D8E0" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="460.0" y="677.0" width="40" height="40" rx="8" fill="#0078D4" opacity="0.12"/>
+<text x="480.0" y="704.0" font-size="18" font-weight="700" fill="#0078D4" text-anchor="middle">/A</text>
+<text x="480.0" y="754.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">/status and /mcp</text>
+<text x="480.0" y="776.0" font-size="14" fill="#5A6675" text-anchor="middle">read the SQLite state, no</text>
+<text x="480.0" y="795.0" font-size="14" fill="#5A6675" text-anchor="middle">paid telemetry</text>
+<rect x="684" y="659.0" width="232" height="162" rx="10" ry="10" fill="#FFFFFF" stroke="#D3D8E0" stroke-width="1.8"/>
+<rect x="780.0" y="677.0" width="40" height="40" rx="8" fill="#0078D4" opacity="0.12"/>
+<text x="800.0" y="704.0" font-size="18" font-weight="700" fill="#0078D4" text-anchor="middle">CD</text>
+<text x="800.0" y="754.0" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Cosmos DB</text>
+<text x="800.0" y="776.0" font-size="14" fill="#5A6675" text-anchor="middle">decisions and alerts,</text>
+<text x="800.0" y="795.0" font-size="14" fill="#5A6675" text-anchor="middle">serverless</text>
+<rect x="1004" y="659.0" width="232" height="162" rx="10" ry="10" fill="#FFFFFF" stroke="#D3D8E0" stroke-width="1.8"/>
+<rect x="1100.0" y="686.5" width="40" height="40" rx="8" fill="#0078D4" opacity="0.12"/>
+<text x="1120.0" y="713.5" font-size="18" font-weight="700" fill="#0078D4" text-anchor="middle">LA</text>
+<text x="1120.0" y="763.5" font-size="19.0" font-weight="700" fill="#343434" text-anchor="middle">Log Analytics</text>
+<text x="1120.0" y="785.5" font-size="14" fill="#5A6675" text-anchor="middle">console logs, 30 days</text>
+</g>
+<line x1="40" y1="1033.0" x2="96" y2="1033.0" stroke="#5A6675" stroke-width="2.6"/>
+<text x="110" y="1038.0" font-size="13.5" fill="#5A6675">Continuous flow, every run</text>
+<line x1="40" y1="1071.0" x2="96" y2="1071.0" stroke="#84181A" stroke-width="2.6" stroke-dasharray="9 6"/>
+<text x="110" y="1076.0" font-size="13.5" fill="#5A6675">Not every run, or from off Azure</text>
+<rect x="40" y="1101.0" width="56" height="16" rx="4" fill="#F6F9FE" stroke="#4285F4" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="110" y="1114.0" font-size="13.5" fill="#5A6675">Cloud / service boundary</text>
+<text x="420" y="1033.0" font-size="13.5" fill="#5A6675">One writer: only the control daemon calls the game's actions endpoint. Every agent asks through a request file in the operator</text>
+<text x="420" y="1052.0" font-size="13.5" fill="#5A6675">inbox, with who, why and cost; the daemon sends it with an idempotency key and writes the receipt back. Paid telemetry is never</text>
+<text x="420" y="1071.0" font-size="13.5" fill="#5A6675">pulled by an agent: /status and the bearer-protected /mcp serve the ingested state.</text>
+<text x="420" y="1109.0" font-size="13.5" fill="#5A6675">DEPLOYED 2026-12-12: Container App arc-groundseg, revision 0000004 (image v4), one replica, westus3. The daemon, ingestor,</text>
+<text x="420" y="1128.0" font-size="13.5" fill="#5A6675">/status and /mcp run in that one container; SQLite and the inbox live on its Azure Files share. Launches are off: launch_enabled</text>
+<text x="420" y="1147.0" font-size="13.5" fill="#5A6675">is false in data/policy.json.</text>
+<text x="420" y="1185.0" font-size="13.5" fill="#5A6675">Durable Intelligence is an audit trace, not a gate: the orchestrator calls di_action_check before a request and di_cache_upsert</text>
+<text x="420" y="1204.0" font-size="13.5" fill="#5A6675">after the receipt, but the five rules are stored as proposed and block nothing. The real gates are launch_enabled, launch_hold</text>
+<text x="420" y="1223.0" font-size="13.5" fill="#5A6675">and the payback test.</text>
+<text x="420" y="1261.0" font-size="13.5" fill="#5A6675">The strategy agent runs on a laptop, not on Azure, and logs to Cosmos DB (dashed). Logs are exported with deploy/export_logs.sh</text>
+<text x="420" y="1280.0" font-size="13.5" fill="#5A6675">into logs/&lt;date&gt;/. NOT BUILT: the arc-swarm app and the gatekeeper in docs/SWARM_PLAN.md.</text>
+</svg>

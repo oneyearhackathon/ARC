@@ -17,8 +17,8 @@ earns, what has lost money, the working launch recipe and the current holdings.
 3. **Do not open your own stream ingestor or dashboard against the team token** unless the
    board assigns it to you. Free public endpoints are fine at a modest rate: `/v1/catalog`,
    `/v1/market/*`, `/v1/rfps`, `/v1/leaderboard`, `/v1/p2p/listings`, `/docs/*`.
-4. **The hosted Space Race MCP is for docs and inspection only** — never for actions, and
-   never for its state/telemetry tools.
+4. **The hosted Space Race MCP is for docs, inspection and its `di_*` Durable Intelligence
+   tools only** — never for sim actions, and never for its state/telemetry tools.
 5. **The team token lives only in `.env`** (gitignored) or your session's secret store.
    Never commit it, paste it into a file, or put it in a URL in committed text.
 6. **Metered test stands** ($2,000 flight, $750 autonomy): iterate in the local twin

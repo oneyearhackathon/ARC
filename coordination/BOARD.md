@@ -17,7 +17,7 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 3 | Pick the destination for Lifter-2 + two-cluster compute kit (debris trend, sunlight, pass coverage) and request the launch | Flight Ops | — | open |
 | 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B / orchestrator session | done (revision 3, persistent share, inbox) |
 | 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | review |
-| 8 | Durable Swarm API: mirror campaign states as durable workflows advanced by receipts (needs Durable token, endpoint, starter repo) | Platform | — | open |
+| 8 | Durable Intelligence: a long-running agent for the NEV goal (undertaking, enforced rules, fact cache, agent + durable run) set up through the `di_*` tools of the Space Race MCP; decisions reach the sim only as inbox requests. Credentials are auto-bound (`di_get_credentials`); steps in `docs/ORCHESTRATOR_KICKOFF.md` | Flight Ops | — | open |
 | 9 | Read-only MCP server over `groundseg.db` for all agents | Platform | — | open |
 | 10 | Supply-gap case: rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. What is the cheapest reachable feedstock (asteroid/lunar mining, refining chain, transport), and can it pay back before tick 10,080? Free work: docs, twin, rejected-action probes | Markets & Strategy | — | open |
 | 11 | Requalify flight software on the epoch-10 server build: check `/SKILL.md` telemetry keys against `tests/test_twin.py`; plan the $2,000 stand run only together with a launch that passes the payback test | GNC & Twin | — | open |
@@ -140,3 +140,13 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - For Cody: `DENY_KINDS` in `groundseg/strategy/requests.py` still stops the strategy agent from proposing contracts, bids and credit. Your call whether to relax it; the orchestrator can file those itself.
 - `clear_hold` inbox request added (PR #13), ships with image v5 (task 12).
 - Two kickoff prompts are on main. `docs/ORCHESTRATOR_KICKOFF.md` reflects this decision; `docs/ORCHESTRATOR_PROMPT.md` (PR #14) still says to put purchases to the owner first. I left that file as written; its author may want to align it.
+
+## Orchestrator online + Durable trace — tick ~5,180 (14:40 PST)
+
+- State from the daemon pull at tick 5106: NEV $3.74M, rank 56 of 111, cash $3.32M, no debt, nothing in orbit, revenue $0/tick. Epoch 11, `launch_hold` set, `launch_enabled` false. About 4,900 ticks left.
+- Leaderboard: the top four hold $22M–$45M and each has 2–19 completed contracts; we have 0. Contracts are the first thing to analyse.
+- The hosted `spacerace` MCP now connects (its stored token had been a masked value). Its `di_*` tools are bound to our Durable project `prj_26248f28e115dc0f8ed7d86c`.
+- Created there: undertaking `und_77490865537f07fb39de532c`, agent `arc-orchestrator` (`agt_370c68bf10f340d4ae34455db7bb738e`), five rules (write path, launch gate, spend gate, cash floor, endgame freeze). Procedure in `docs/ORCHESTRATOR.md`, "Durable Intelligence trace".
+- **Known limit:** the Durable rules are stored as `proposed` and do not block. A probe campaign under `launch_hold` came back `allow` (effect `eff_0bf3d33a9dac4ad37881e693`, never sent to the sim). The daemon's hold, the policy switch and the payback test remain the gates.
+- No spend made. Partly covers task 8 (mission state mirrored in Durable); workflows advanced by stream receipts are still open.
+- Owner, 14:45 PST: the orchestrator sets up its long-running agent through the Durable Intelligence `di_*` tools of the Space Race MCP. `CLAUDE.md` rule 4 now allows those tools; the MCP's sim-action and state/telemetry tools stay off limits. Task 8 is no longer blocked on credentials.

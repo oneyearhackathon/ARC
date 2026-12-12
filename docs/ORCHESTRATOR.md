@@ -36,6 +36,32 @@ with access to `hack-rg`):
 Agents in other sessions point the strategy agent and their own reads at a pulled copy
 (`GROUNDSEG_DB=data/remote.db`) or at `coordination/STATE.md`; never at the metered endpoints.
 
+## Durable Intelligence trace (since 2026-12-12, tick ~5,180)
+
+The hosted Space Race MCP (`spacerace`) carries `di_*` tools bound to our isolated Durable
+project `prj_26248f28e115dc0f8ed7d86c`. The orchestrator's mission lives there as:
+
+- undertaking `und_77490865537f07fb39de532c` (kind `swarm_run`, self-hosted);
+- agent `agt_370c68bf10f340d4ae34455db7bb738e` (`arc-orchestrator`);
+- five rules scoped to the undertaking: write path and metered endpoints, launch gate, spend
+  gate, $1.5M cash floor, endgame freeze.
+
+Each cycle, with the `di_*` tools only (never `submit_actions`, `get_company_telemetry`,
+`poll_company_stream` or the qualification tools on that server):
+
+1. Before `remote submit`: `di_action_check` with the request's kind, cost and the current
+   hold/cash state as payload, and the request file name as `idempotency_key`.
+2. After `remote results`: `di_cache_upsert` an `effect` or `decision` object with the receipt.
+3. When state changes materially: upsert a new `state.t<tick>` belief.
+
+**The Durable rules do not block anything today.** They are stored as `proposed` with no
+compiled predicate, and a probe (a campaign while `launch_hold` was set) came back `allow`
+with no matched rule. Treat `di_action_check` as an audit trace. The real gates are the
+daemon's `launch_hold`, `launch_enabled` in `policy.json` and the payback test. Writes with
+`issuer_class: verified_receipt` are refused (403) without a connector; use
+`assistant_commitment`. The workload key comes from `di_get_credentials`; never write it to
+a file.
+
 ## Objective
 
 Maximise Net Economic Value at match end (tick 10,080) and make the team's hackathon entry
@@ -54,8 +80,9 @@ last tick does not count, and credit debt is subtracted.
   failure, geoscan flush or RFP opening) through Durable Intelligence's Durable Swarm API.
 - **Durable Swarm API**: missions are modelled as explicit durable state machines
   (`PLANNED`, `FUELED`, `AWAITING_WEATHER`, `LAUNCHED`, `IN_TRANSIT`, `ARRIVED`,
-  `DEPLOYED`) advanced only by verified stream packets. The token, endpoint and starter
-  repo were handed out at check-in; a teammate has to supply them.
+  `DEPLOYED`) advanced only by verified stream packets. The team token is auto-bound to a
+  Durable Intelligence project ($500 allocation): the `di_*` tools are in the Space Race
+  MCP, and the guide is `https://space-race.durableintel.com/docs/durable`.
 - **Azure**: one always-on Container Apps replica (`--min-replicas 1 --max-replicas 1`)
   with secrets in Container App secrets, plus the `/status` endpoint.
 - **Also suggested**: a small team-owned MCP server over our database so agents query

@@ -92,3 +92,23 @@ python -m groundseg.strategy.agent --once --dry-run   # one decision, no request
 - **Cost**: about 4,200 input and 1,000 output tokens per decision at `--effort low`, roughly
   $0.07, so about $6 an hour at the default interval. Raise `--interval` to spend less.
 
+### Debris and market watcher
+
+`groundseg/strategy/watcher.py` has no model in it. Every 60 s it reads the free public
+`/v1/catalog` and `/v1/market/macro` (no team token), stores each sample in `analysis/watch.db`
+(gitignored), and raises an alert when:
+
+- a shell's collision risk crosses 25%, 50% or 75%, or gains 10 points within 150 ticks;
+- a market's supply crosses 1x or 2x demand capacity, or its price falls 15% within 150 ticks.
+
+The same alert is not repeated within 300 ticks. Alerts go to `analysis/alerts.jsonl`, and to
+Cosmos `swarm/alerts` if that container exists (drop `--no-cosmos`). The strategy agent reads the
+watcher's trend summary on every wake and is woken early by a new alert.
+
+```bash
+python -m groundseg.strategy.watcher --no-cosmos       # loop
+```
+```bash
+python -m groundseg.strategy.watcher --once --no-cosmos   # one sample, print the summary
+```
+

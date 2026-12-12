@@ -85,3 +85,12 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   live wakes correctly made no proposal). Left to do: set `ARC_STATUS_URL` once the Azure app is
   up, because `STATE.md` on `main` was about 1,900 ticks old when tested. Unsure: the `/status`
   snapshot has no events, so on that source only failed receipts wake the agent early.
+- **Watcher (Cody's session, branch `cody/watcher`, not a board task; my lane only).** Added
+  `groundseg/strategy/watcher.py`: samples debris and export markets from the free public endpoints
+  every 60 s, keeps the trend in `analysis/watch.db`, and alerts on threshold crossings and fast
+  moves. The strategy agent now gets the trend in its prompt and wakes early on a new alert.
+  Verified: 5 new unit tests (20 total pass); live sampling works. Not yet seen: a live alert,
+  because alerts need a change between samples. At tick 3849 `leo_equatorial`, `leo_return`,
+  `meo_ring` and `sso_polar` all read 100% collision risk; `geo_ring` 3.1%. Alerts are local only:
+  I did not create a Cosmos `alerts` container.
+

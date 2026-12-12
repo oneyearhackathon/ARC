@@ -12,6 +12,26 @@ strong on its other criteria: use of Fable, use of Durable Intelligence's platfo
 Azure, and creativity. NEV is scored once, at the end — value that does not survive to the
 last tick does not count, and credit debt is subtracted.
 
+## How the entry is judged (from the event site)
+
+- **3:00 PM floor walkthrough** (about tick 6,500 at 2.5 s per tick): judges go table to
+  table and want to see, live: cloud logs on Azure, a read-only `/status` endpoint, local
+  twin test runs, the versioned onboard flight code, Durable workflow traces, and Fable
+  decision logs. Six finalists then demo on stage; the sim keeps running through finals.
+- **The architecture they look for** is two-speed: a deterministic fast loop that submits
+  idempotent actions, and above it Claude Fable agents woken every 15–60 s (or on a flight
+  failure, geoscan flush or RFP opening) through Durable Intelligence's Durable Swarm API.
+- **Durable Swarm API**: missions are modelled as explicit durable state machines
+  (`PLANNED`, `FUELED`, `AWAITING_WEATHER`, `LAUNCHED`, `IN_TRANSIT`, `ARRIVED`,
+  `DEPLOYED`) advanced only by verified stream packets. The token, endpoint and starter
+  repo were handed out at check-in; a teammate has to supply them.
+- **Azure**: one always-on Container Apps replica (`--min-replicas 1 --max-replicas 1`)
+  with secrets in Container App secrets, plus the `/status` endpoint.
+- **Also suggested**: a small team-owned MCP server over our database so agents query
+  full history at no in-sim cost.
+
+Keep evidence as you go: decision logs, stand results and receipts are what the judges read.
+
 ## What you do each cycle
 
 1. **Sync.** Pull the repo. Read `coordination/BOARD.md` and any new files in

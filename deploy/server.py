@@ -57,7 +57,10 @@ def snapshot():
     }
 
 
-mcp = FastMCP("arc-groundseg", stateless_http=True, json_response=True)
+# host="0.0.0.0": the server listens on every address in Azure. With the default 127.0.0.1 the
+# mcp library turns on DNS-rebinding protection that only accepts Host: localhost, so calls to the
+# Azure hostname got HTTP 421. The bearer-token gate below still refuses callers without the token.
+mcp = FastMCP("arc-groundseg", stateless_http=True, json_response=True, host="0.0.0.0")
 
 
 @mcp.tool()

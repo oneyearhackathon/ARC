@@ -201,3 +201,13 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - No spend made. Nothing here needs a human; veto by adding a `PAUSE` line.
 - **Unexplained metered pulls by another client, since tick ~5480 (found at tick 5,690).** Cash falls about $11 every 8 ticks (about $1.40/tick, roughly $6k by match end), with extra hits on consecutive ticks at times. The size matches a compact telemetry snapshot (57–60 KB at the catalog's `dsn_downlink_fee_per_mb` $180). The Azure daemon's log shows no telemetry call since the 22:45 UTC resync, so some other holder of the team token is polling: a dashboard, the strategy agent, or a session using the hosted MCP's `get_company_telemetry` / `poll_company_stream`. **Whoever runs it: please stop it** (`CLAUDE.md` rules 2–4). I cannot see which client it is. To be safe this session reads only unauthenticated public endpoints and `/status` from now on.
 - Loop: an event watcher (free endpoints, 60 s) wakes this session on a fill, a new bid, an undercut, a 20% price move, an epoch reset, a stalled `/status` or a `PAUSE` line; a report follows every 30 minutes.
+
+## Gain report — tick 5,878 (15:07 PST, orchestrator): +$176k NEV from stockpile sales
+
+- **NEV $3,914,076, rank 51 of 127** (was $3,737,944, rank 55, at tick 5576). Cash $3,545,781. Cost: $0 plus the 50 bps clearing fee.
+- **Sold to co-36918 (Orbital Foundry, rank 2):** 40 t structural parts at `leo_return`, 20 t at $5,102 (tick 5863) and 20 t at $5,427 (tick 5871), about $210.6k; 25 t metals at $597.50 (tick 5788), about $14.9k.
+- **What the fills show:** trades clear at the midpoint of bid and ask. Both parts fills imply the same bid, $5,454, which is 1.01x our second ask ($5,400): the buyer appears to price off the asks it needs, not off a fixed budget. So I am **not** cutting the remaining asks.
+- **Still on offer at `leo_return`:** parts 5 t at $5,900 and 26.7 t at $6,300 (we are the only parts seller there now); avionics 1.0 t at $30,500 (repriced at tick 5750 after a rival's $31,000 ask, which has since gone) and 1.3 t at $36,000; metals 83 t at $595. GEO scraps unchanged.
+- Gap to the idle value ($4,159,271, about rank 9): $245k. Remaining stock at ask prices is about $310k.
+- The ~$11 per 8 ticks metered leak has not been rechecked since tick 5,690. Durable `di_*` tools still absent from this session.
+- Next: hold prices, watch for the buyer's next lot, re-post orders before they expire near tick 6,570. Power satellite still no-go.

@@ -1,0 +1,47 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "A rival posted 0.9 t avionics at $31,000 under our $31,900; move our first tonne to $30,500 so we stay first in line.",
+  "actions": [
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-46298"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 30500.0,
+      "quantity": 1.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Watcher at tick 5725: ord-46371 avionics at leo_return $31,000 x 0.9 t. Book value is about $8,700/t, so $30,500 is still 3.5x book. Free; reversible.",
+  "urgency_ticks": 50,
+  "forwarded": {
+    "inbox_file": "20261212T230117Z-flightops-reprice-avionics.json",
+    "ts": "2026-12-12T23:01:19Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T230117Z-flightops-reprice-avionics",
+    "tick": 5734,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-46298 (1.00t avionics @ leo_return)",
+        "tick": 5735
+      },
+      {
+        "created_id": "ord-47072",
+        "ok": true,
+        "summary": "queued SELL batch order ord-47072 @ leo_return: 1.00t avionics >= $30500.00/t (clears end-of-tick)",
+        "tick": 5735
+      }
+    ]
+  }
+}

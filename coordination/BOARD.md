@@ -131,3 +131,11 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Downtime ~22 s (under the 16-tick ring): no resync snapshot was taken.
 - Verified: `/status` healthy, ticks advancing (4828 -> 4836), `/mcp` 401 without token and 200 with it (`tools/list` answers; the 421 is gone).
 - Server is on **stream epoch 11** (another restart after epoch 10); `launch_hold` stays set, `launch_enabled` false. Inbox empty; per Platform, no inbox drops before judging (actions and stand requests are not gated by the freeze).
+
+## Owner decision, 14:40 PST: the orchestrator runs fully autonomously
+
+- 1yh (owner): "Never stop for human input unless the human says pause. All approved to run auto." The spending rule is unchanged: spend only on things very likely to raise the NEV rate.
+- `CLAUDE.md` rule 8, `docs/ORCHESTRATOR.md` and `docs/ORCHESTRATOR_KICKOFF.md` now say so: no approval gates for amount, credit, bids or contracts; the case goes on the board first and the orchestrator proceeds. To stop it, say "pause" in its session or add a line starting `PAUSE` here.
+- Platform's "no inbox files before judging" is superseded by this: inbox requests are allowed at any time. The kickoff prompt still keeps daemon rollouts and restarts out of 14:55–15:30 PST so `/status` stays up for the walkthrough.
+- For Cody: `DENY_KINDS` in `groundseg/strategy/requests.py` still stops the strategy agent from proposing contracts, bids and credit. Your call whether to relax it; the orchestrator can file those itself.
+- `clear_hold` inbox request added (PR #13), ships with image v5 (task 12).

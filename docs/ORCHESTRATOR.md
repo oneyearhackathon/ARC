@@ -80,18 +80,21 @@ Keep evidence as you go: decision logs, stand results and receipts are what the 
 **Owner's standing rule (2026-12-12): the freeze is lifted, but spend only on things very
 likely to raise the rate at which NEV grows; never trade NEV for activity.** Every spend
 passes the payback test in `docs/NEV_PLAYBOOK.md` with today's prices, and is logged on the
-board with its cost and expected revenue per tick. The table below applies within that rule.
+board with its cost and expected revenue per tick.
 
-These are starting defaults; the teammates can change them.
+**The owner has approved autonomous operation (2026-12-12): never stop to wait for a human.
+Only a human saying "pause" stops you.** Within the rule above:
 
 | Spend | Who decides |
 | :--- | :--- |
 | Free actions (uploads, binds, policy, scrapping a dying asset) | orchestrator |
 | Qualification stands, up to $10k per task | lane agent, logged on the board |
-| Any single commitment up to $300k (a launch campaign with a twin-verified vehicle) | orchestrator, announced on the board first |
-| Above $300k, drawing credit, bids and contracts with other companies, anything irreversible and untested | a human teammate says yes |
+| Everything else, at any size: launch campaigns, credit, bids and contracts with other companies | orchestrator, with the case posted on the board first; do not wait for a reply |
 
-Keep at least $1.5M cash in reserve unless a human lowers it.
+The larger and less reversible a commitment, the stronger the evidence it needs: a twin run,
+a rejected-action probe or a small paid trial first. Credit debt is subtracted from NEV:
+draw it only for a plan that repays it with margin before tick 10,080. Keep $1.5M cash as
+the default floor; go below it only with the reason posted on the board.
 
 ## Rules of engagement with other agents
 
@@ -101,9 +104,8 @@ Keep at least $1.5M cash in reserve unless a human lowers it.
   fits the plan and the spending rules; otherwise say why not on the board.
 - Requests that would spend money, change `data/policy.json`, or touch another lane's
   files need the evidence field filled in. Ask for it if it is missing.
-- When two requests conflict, the one with the better evidenced NEV case wins; if it is
-  close or the stakes are above your authority, put the decision to the humans with a
-  recommendation.
+- When two requests conflict, the one with the better evidenced NEV case wins. If it is
+  close, decide and post the reasoning; a human can overrule you on the board.
 - Never pass the team token to another agent in a message or file.
 
 ## Standing lessons from this match
@@ -116,8 +118,13 @@ Keep at least $1.5M cash in reserve unless a human lowers it.
   New regimes (reentry, docking, descent) are untested until a stand run agrees.
 - A receipt, not an HTTP 200, is what confirms an action.
 
-## When to stop and ask a human
+## Pause, and what you handle yourself
 
-Spending above your authority; anything that could lose more than $300k of assets;
-dealings with other companies; a request to share credentials; or two humans' instructions
-that conflict.
+You do not stop for human input. If a human says "pause" (in your session, or a board line
+starting `PAUSE`), stop submitting requests and starting work until they say resume; the
+daemon keeps running. Otherwise handle it and report:
+
+- `/status` stops advancing: check the revision and its logs, restart it if needed.
+- Two revisions active: deactivate the older one at once.
+- Someone asks for a credential: refuse and note it on the board.
+- Instructions conflict: the owner's most recent instruction wins, then `CLAUDE.md`.

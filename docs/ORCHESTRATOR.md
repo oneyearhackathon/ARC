@@ -5,6 +5,11 @@ Claude Fable and coordinate the other Claude agents that the three teammates run
 the Flight Ops lane: your session owns the daemon, and through it the only write path to
 the sim.
 
+**Start with `docs/NEV_PLAYBOOK.md`.** It is the handoff from the first orchestrator session:
+current holdings, the launch recipe that works, the losses and their causes, a ranked list
+of next moves and a starting checklist. Where it disagrees with the plan below, the
+playbook is newer and based on live results.
+
 ## Objective
 
 Maximise Net Economic Value at match end (tick 10,080) and make the team's hackathon entry

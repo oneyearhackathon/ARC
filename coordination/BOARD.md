@@ -16,7 +16,7 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 2 | Zero-g manufacturing case: verify the fibre recipe, shipyard module needs, whether Earth-bought inputs sell as exports, price impact | Markets & Strategy | — | open |
 | 3 | Pick the destination for Lifter-2 + two-cluster compute kit (debris trend, sunlight, pass coverage) and request the launch | Flight Ops | — | open |
 | 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B | claimed |
-| 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | claimed |
+| 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | review |
 | 8 | Durable Swarm API: mirror campaign states as durable workflows advanced by receipts (needs Durable token, endpoint, starter repo) | Platform | — | open |
 | 9 | Read-only MCP server over `groundseg.db` for all agents | Platform | — | open |
 | 6 | Beamed-power station design and economics at reachable shells | Markets & Strategy | — | open |
@@ -76,3 +76,12 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   - It starts with an empty database: no history before its first tick, no campaigns, no `launch_hold`. A first boot takes no paid snapshot.
   - Container storage is ephemeral. A restart wipes the database, including `launch_hold` and any campaign in progress. Do not start a launch campaign on Azure until the database sits on a mounted volume (set `GROUNDSEG_DB` to a path on it).
   - `data/policy.json` is baked into the image with `launch_enabled: false`. Lifting the freeze means building a new image (or mounting the file), with the owner's approval.
+
+- **Task 5 handoff (Cody's session, branch `cody/strategy-agent`).** Added `groundseg/strategy/`
+  (agent loop, read-only state, decision log, request writer), `tests/test_strategy.py` and a README
+  section. Verified: 12 unit tests pass; two live decisions made with `--dry-run`, the second logged
+  to Cosmos `swarm/decisions` and read back. Created the Cosmos container `decisions` (key `/tick`).
+  Not yet exercised live: a proposal that passes the bounds and writes a real request file (both
+  live wakes correctly made no proposal). Left to do: set `ARC_STATUS_URL` once the Azure app is
+  up, because `STATE.md` on `main` was about 1,900 ticks old when tested. Unsure: the `/status`
+  snapshot has no events, so on that source only failed receipts wake the agent early.

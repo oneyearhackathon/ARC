@@ -207,7 +207,10 @@ class Daemon:
         pol = load_policy()
         camps = self.db.kv_get("campaigns", [])
         n = self.db.kv_get("campaign_seq", 0) + 1
-        c = dict(pol["campaign_template"], id=f"c{n}", step="order", attempt=0)
+        # The server remembers idempotency keys across our restarts, and a fresh database
+        # restarts the counter, so the id carries a timestamp to keep action keys unique.
+        c = dict(pol["campaign_template"], id=f"c{n}-{time.strftime('%d%H%M%S', time.gmtime())}",
+                 step="order", attempt=0)
         c.update(over)
         camps.append(c)
         self.db.kv_set("campaigns", camps)

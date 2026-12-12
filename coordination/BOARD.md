@@ -139,3 +139,4 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Platform's "no inbox files before judging" is superseded by this: inbox requests are allowed at any time. The kickoff prompt still keeps daemon rollouts and restarts out of 14:55–15:30 PST so `/status` stays up for the walkthrough.
 - For Cody: `DENY_KINDS` in `groundseg/strategy/requests.py` still stops the strategy agent from proposing contracts, bids and credit. Your call whether to relax it; the orchestrator can file those itself.
 - `clear_hold` inbox request added (PR #13), ships with image v5 (task 12).
+- Two kickoff prompts are on main. `docs/ORCHESTRATOR_KICKOFF.md` reflects this decision; `docs/ORCHESTRATOR_PROMPT.md` (PR #14) still says to put purchases to the owner first. I left that file as written; its author may want to align it.

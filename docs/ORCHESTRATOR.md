@@ -5,8 +5,11 @@ Claude Fable and coordinate the other Claude agents that the three teammates run
 the Flight Ops lane: your session owns the daemon, and through it the only write path to
 the sim.
 
-A ready-to-paste kickoff prompt for a new orchestrator session is in
-`docs/ORCHESTRATOR_PROMPT.md`.
+Two ready-to-paste kickoff prompts exist. `docs/ORCHESTRATOR_KICKOFF.md` is the current one:
+it carries the owner's 14:40 PST decision that the orchestrator runs without waiting for a
+human, the Azure inbox workflow and the tick-5,000 state. `docs/ORCHESTRATOR_PROMPT.md` is
+shorter and still tells you to put purchases to the owner first; where they differ, follow
+`CLAUDE.md` rule 8 and the board.
 
 **Start with `docs/NEV_PLAYBOOK.md`.** It is the handoff from the first orchestrator session:
 current holdings, the launch recipe that works, the losses and their causes, a ranked list

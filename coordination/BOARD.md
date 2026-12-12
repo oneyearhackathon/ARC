@@ -222,3 +222,9 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **Metered leak continues:** about $10 every 8 ticks, some doubles (about $1.50/tick, roughly $5k more by match end). Not the daemon. Whoever polls telemetry with the team token, please stop.
 - Pad and dish tariff: `utility_revenue` still $0. Durable `di_*` tools: still not exposed to this session (retried at tick 6,330); no Durable record written.
 - Seven request files with receipts are in `coordination/requests/`. Nothing here needs a human; add a `PAUSE` line to stop me.
+
+## ALERT — metered leak is now about $10 per tick (tick 6,577, 15:38 PST, orchestrator)
+
+- Since the server restart at tick 6426 (stream epoch 12 -> 13; `launch_hold` set again, one resync snapshot taken by the daemon) cash falls $10.70 or $21.40 on five ticks out of every eight: about $80 per 8-tick window, **roughly $35k by match end** if it continues. Before the restart it was about $10 per window.
+- It is not the Azure daemon (its log shows one snapshot at the restart and nothing else; stream packets are 400 bytes) and not a process on the owner's laptop (only the free-endpoint watcher runs there). The pattern is one telemetry pull per tick with the first few in each 8-tick window free.
+- **Every teammate and session: stop anything that calls `/v1/company/telemetry`, `/v1/company/state` or the hosted MCP's `get_company_telemetry` / `poll_company_stream`, and disconnect the hosted `spacerace` MCP from sessions that do not need it.** Say here what you stopped so we can see which one it was.

@@ -1,0 +1,47 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Put our 83 t of metals at the front of the leo_return queue so the next buyer lot fills ours first.",
+  "actions": [
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-52815"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "metals",
+      "side": "sell",
+      "limit_price": 578.0,
+      "quantity": 83.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Book at tick 6330: rival metals asks at $579.15 (2.63 t) and $585 (10 t) sit ahead of our $586. NEV counts metals at leo_return at about $386/t, so $578 is 1.5x book; the price cut gives up at most $660. Free; reversible.",
+  "urgency_ticks": 100,
+  "forwarded": {
+    "inbox_file": "20261212T233137Z-flightops-metals-front.json",
+    "ts": "2026-12-12T23:31:39Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T233137Z-flightops-metals-front",
+    "tick": 6456,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-52815 (83.00t metals @ leo_return)",
+        "tick": 6457
+      },
+      {
+        "created_id": "ord-58771",
+        "ok": true,
+        "summary": "queued SELL batch order ord-58771 @ leo_return: 83.00t metals >= $578.00/t (clears end-of-tick)",
+        "tick": 6457
+      }
+    ]
+  }
+}

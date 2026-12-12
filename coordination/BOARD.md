@@ -6,7 +6,7 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 ## Humans
 - Teammate A (e@…): orchestrator session — Flight Ops
 - Teammate B: Platform lane (Azure hosting, `/status`, deploy)
-- Teammate C: _fill in lane_
+- Teammate C (Cody): Markets & Strategy lane
 
 ## Tasks (highest expected value first)
 
@@ -16,7 +16,7 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 2 | Zero-g manufacturing case: verify the fibre recipe, shipyard module needs, whether Earth-bought inputs sell as exports, price impact | Markets & Strategy | — | open |
 | 3 | Pick the destination for Lifter-2 + two-cluster compute kit (debris trend, sunlight, pass coverage) and request the launch | Flight Ops | — | open |
 | 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B | claimed |
-| 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | — | open |
+| 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | claimed |
 | 8 | Durable Swarm API: mirror campaign states as durable workflows advanced by receipts (needs Durable token, endpoint, starter repo) | Platform | — | open |
 | 9 | Read-only MCP server over `groundseg.db` for all agents | Platform | — | open |
 | 6 | Beamed-power station design and economics at reachable shells | Markets & Strategy | — | open |

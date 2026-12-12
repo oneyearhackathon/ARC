@@ -1,0 +1,97 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Renew the three sell orders that expire at tick 6595, and bring the second avionics lot from $36,000 to $33,000, just under Earth spot.",
+  "actions": [
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-46299"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 33000.0,
+      "quantity": 1.3,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-46301"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "geo_ring",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 9000.0,
+      "quantity": 1.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-46302"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "geo_ring",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 40000.0,
+      "quantity": 0.15,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Order book at tick 6330: the three orders expire at 6595; no avionics trade since tick 5231 ($32,000); Earth spot avionics $33,506; book about $8,700/t. Free; reversible.",
+  "urgency_ticks": 200,
+  "forwarded": {
+    "inbox_file": "20261212T232635Z-flightops-renew-orders.json",
+    "ts": "2026-12-12T23:26:37Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T232635Z-flightops-renew-orders",
+    "tick": 6342,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-46299 (1.30t avionics @ leo_return)",
+        "tick": 6343
+      },
+      {
+        "created_id": "ord-57039",
+        "ok": true,
+        "summary": "queued SELL batch order ord-57039 @ leo_return: 1.30t avionics >= $33000.00/t (clears end-of-tick)",
+        "tick": 6343
+      },
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-46301 (1.00t structural_parts @ geo_ring)",
+        "tick": 6343
+      },
+      {
+        "created_id": "ord-57040",
+        "ok": true,
+        "summary": "queued SELL batch order ord-57040 @ geo_ring: 1.00t structural_parts >= $9000.00/t (clears end-of-tick)",
+        "tick": 6343
+      },
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-46302 (0.15t avionics @ geo_ring)",
+        "tick": 6343
+      },
+      {
+        "created_id": "ord-57041",
+        "ok": true,
+        "summary": "queued SELL batch order ord-57041 @ geo_ring: 0.15t avionics >= $40000.00/t (clears end-of-tick)",
+        "tick": 6343
+      }
+    ]
+  }
+}

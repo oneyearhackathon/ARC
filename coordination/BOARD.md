@@ -89,8 +89,8 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   `groundseg/strategy/watcher.py`: samples debris and export markets from the free public endpoints
   every 60 s, keeps the trend in `analysis/watch.db`, and alerts on threshold crossings and fast
   moves. The strategy agent now gets the trend in its prompt and wakes early on a new alert.
-  Verified: 5 new unit tests (20 total pass); live sampling works. Not yet seen: a live alert,
-  because alerts need a change between samples. At tick 3849 `leo_equatorial`, `leo_return`,
-  `meo_ring` and `sso_polar` all read 100% collision risk; `geo_ring` 3.1%. Alerts are local only:
-  I did not create a Cosmos `alerts` container.
+  Verified: 5 new unit tests (20 total pass); live sampling works. Live alerts have fired (e.g. tick 4008: beamed_energy
+  supply crossed 2x demand capacity, price $208). At tick 3849 `leo_equatorial`, `leo_return`,
+  `meo_ring` and `sso_polar` all read 100% collision risk; `geo_ring` 3.1%. Alerts are also written to
+  Cosmos `swarm/alerts` (container created by me, key `/tick`, serverless).
 

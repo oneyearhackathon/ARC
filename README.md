@@ -102,11 +102,11 @@ python -m groundseg.strategy.agent --once --dry-run   # one decision, no request
 - a market's supply crosses 1x or 2x demand capacity, or its price falls 15% within 150 ticks.
 
 The same alert is not repeated within 300 ticks. Alerts go to `analysis/alerts.jsonl`, and to
-Cosmos `swarm/alerts` if that container exists (drop `--no-cosmos`). The strategy agent reads the
+Cosmos `swarm/alerts` (same place in Data Explorer as `decisions`; `--no-cosmos` keeps them local). The strategy agent reads the
 watcher's trend summary on every wake and is woken early by a new alert.
 
 ```bash
-python -m groundseg.strategy.watcher --no-cosmos       # loop
+python -m groundseg.strategy.watcher                   # loop
 ```
 ```bash
 python -m groundseg.strategy.watcher --once --no-cosmos   # one sample, print the summary

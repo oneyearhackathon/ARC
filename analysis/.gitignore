@@ -1,0 +1,7 @@
+decisions.jsonl
+agent.log
+agent.pid
+watch.db*
+alerts.jsonl
+watcher.log
+watcher.pid

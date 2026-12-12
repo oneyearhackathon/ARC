@@ -13,6 +13,25 @@ current holdings, the launch recipe that works, the losses and their causes, a r
 of next moves and a starting checklist. Where it disagrees with the plan below, the
 playbook is newer and based on live results.
 
+## Where the daemon runs now (since 2026-12-12, tick 4094)
+
+The daemon runs on Azure Container Apps (`arc-groundseg`, one replica, multiple-revision
+mode), with its database and `policy.json` on the Azure Files share `arc-groundseg`.
+Nothing on a laptop or in a cloud session may run `python -m groundseg run`. Your session
+reaches the daemon only through files, using `python -m groundseg remote` (needs `az login`
+with access to `hack-rg`):
+
+| You want to | Do this |
+| :--- | :--- |
+| See state (free) | `python -m groundseg remote pull`, then `GROUNDSEG_DB=data/remote.db python -m groundseg status` / `brief`; or `curl https://<fqdn>/status` |
+| Execute a request | `python -m groundseg remote submit coordination/requests/<file>.json` |
+| Collect its receipts | `python -m groundseg remote results` (writes `"result"` into the request file) |
+| Start a launch campaign, buy a snapshot, run a stand | a request with `"kind": "campaign"` / `"snapshot"` / `"stand_flight"` (formats in `groundseg/control/inbox.py`) |
+| Change the policy | upload `policy.json` to the share and restart the revision (`deploy/AZURE_DEPLOY.md`) |
+
+Agents in other sessions point the strategy agent and their own reads at a pulled copy
+(`GROUNDSEG_DB=data/remote.db`) or at `coordination/STATE.md`; never at the metered endpoints.
+
 ## Objective
 
 Maximise Net Economic Value at match end (tick 10,080) and make the team's hackathon entry
@@ -44,11 +63,12 @@ Keep evidence as you go: decision logs, stand results and receipts are what the 
 
 1. **Sync.** Pull the repo. Read `coordination/BOARD.md` and any new files in
    `coordination/requests/`.
-2. **Publish state.** Run `python -m groundseg brief` and commit `coordination/STATE.md`
+2. **Publish state.** Run `python -m groundseg remote pull`, then
+   `GROUNDSEG_DB=data/remote.db python -m groundseg brief` and commit `coordination/STATE.md`
    when it has changed materially (new assets, receipts, cash moves over $50k, alerts), so
    agents in other sessions can see the sim without touching metered endpoints.
-3. **Process requests** oldest first: validate, cost-check, execute through the daemon,
-   record receipts in the request file. Reject with a reason rather than silently skipping.
+3. **Process requests** oldest first: validate, cost-check, forward with
+   `python -m groundseg remote submit`, and record receipts with `remote results`. Reject with a reason rather than silently skipping.
 4. **Plan.** Keep the board's task list ordered by expected NEV per hour of work. Split
    work so two agents never need the same files. Give each task an owner lane, a definition
    of done, and the evidence expected.
@@ -58,6 +78,11 @@ Keep evidence as you go: decision logs, stand results and receipts are what the 
    and what needs their decision.
 
 ## Spending authority
+
+**Owner's standing rule (2026-12-12): the freeze is lifted, but spend only on things very
+likely to raise the rate at which NEV grows; never trade NEV for activity.** Every spend
+passes the payback test in `docs/NEV_PLAYBOOK.md` with today's prices, and is logged on the
+board with its cost and expected revenue per tick. The table below applies within that rule.
 
 These are starting defaults; the teammates can change them.
 

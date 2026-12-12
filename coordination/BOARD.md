@@ -15,10 +15,13 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 1 | Reentry capsule: parametric design, `atmospheric_reentry` controller, twin regime, one stand run | GNC & Twin | — | open |
 | 2 | Zero-g manufacturing case: verify the fibre recipe, shipyard module needs, whether Earth-bought inputs sell as exports, price impact | Markets & Strategy | — | open |
 | 3 | Pick the destination for Lifter-2 + two-cluster compute kit (debris trend, sunlight, pass coverage) and request the launch | Flight Ops | — | open |
-| 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B | claimed |
-| 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | claimed |
+| 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B / orchestrator session | done (revision 3, persistent share, inbox) |
+| 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | review |
 | 8 | Durable Swarm API: mirror campaign states as durable workflows advanced by receipts (needs Durable token, endpoint, starter repo) | Platform | — | open |
 | 9 | Read-only MCP server over `groundseg.db` for all agents | Platform | — | open |
+| 10 | Supply-gap case: rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. What is the cheapest reachable feedstock (asteroid/lunar mining, refining chain, transport), and can it pay back before tick 10,080? Free work: docs, twin, rejected-action probes | Markets & Strategy | — | open |
+| 11 | Requalify flight software on the epoch-10 server build: check `/SKILL.md` telemetry keys against `tests/test_twin.py`; plan the $2,000 stand run only together with a launch that passes the payback test | GNC & Twin | — | open |
+| 12 | Ship image v4 (backfill fix from PR #12) at the next planned restart; one metered resync snapshot is expected | Platform | — | open |
 | 6 | Beamed-power station design and economics at reachable shells | Markets & Strategy | — | open |
 | 7 | Orbital transfer capability to `meo_ring` (self-propelled station or larger launcher) | GNC & Twin | — | open |
 
@@ -76,3 +79,48 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   - It starts with an empty database: no history before its first tick, no campaigns, no `launch_hold`. A first boot takes no paid snapshot.
   - Container storage is ephemeral. A restart wipes the database, including `launch_hold` and any campaign in progress. Do not start a launch campaign on Azure until the database sits on a mounted volume (set `GROUNDSEG_DB` to a path on it).
   - `data/policy.json` is baked into the image with `launch_enabled: false`. Lifting the freeze means building a new image (or mounting the file), with the owner's approval.
+
+- **Task 5 handoff (Cody's session, branch `cody/strategy-agent`).** Added `groundseg/strategy/`
+  (agent loop, read-only state, decision log, request writer), `tests/test_strategy.py` and a README
+  section. Verified: 12 unit tests pass; two live decisions made with `--dry-run`, the second logged
+  to Cosmos `swarm/decisions` and read back. Created the Cosmos container `decisions` (key `/tick`).
+  Not yet exercised live: a proposal that passes the bounds and writes a real request file (both
+  live wakes correctly made no proposal). Left to do: set `ARC_STATUS_URL` once the Azure app is
+  up, because `STATE.md` on `main` was about 1,900 ticks old when tested. Unsure: the `/status`
+  snapshot has no events, so on that source only failed receipts wake the agent early.
+
+## Daemon on Azure — live since tick 4094
+
+- Daemon runs on Azure (arc-groundseg, https://arc-groundseg.victoriousforest-5e64dbc6.westus3.azurecontainerapps.io) since tick 4094; cloud-session daemon stopped. Do not start `python -m groundseg run` anywhere else.
+- Image `astroridgeacrdafa2e.azurecr.io/arc-groundseg:v1` (digest `sha256:447019a5…`), built locally (ACR Tasks are not allowed on this subscription), one replica (min 1 / max 1), revision `arc-groundseg--0000001`.
+- Verified at tick 4121: `/status` healthy, epoch 9, ticks advancing, `launch_enabled: false`, `launch_hold: null`; `/mcp` returns 401 without the token.
+- Database is empty before tick 4094 and lives on ephemeral container storage: no launch campaigns from Azure until `GROUNDSEG_DB` sits on a mounted volume.
+- **Watcher (Cody's session, branch `cody/watcher`, not a board task; my lane only).** Added
+  `groundseg/strategy/watcher.py`: samples debris and export markets from the free public endpoints
+  every 60 s, keeps the trend in `analysis/watch.db`, and alerts on threshold crossings and fast
+  moves. The strategy agent now gets the trend in its prompt and wakes early on a new alert.
+  Verified: 5 new unit tests (20 total pass); live sampling works. Live alerts have fired (e.g. tick 4008: beamed_energy
+  supply crossed 2x demand capacity, price $208). At tick 3849 `leo_equatorial`, `leo_return`,
+  `meo_ring` and `sso_polar` all read 100% collision risk; `geo_ring` 3.1%. Alerts are also written to
+  Cosmos `swarm/alerts` (container created by me, key `/tick`, serverless).
+
+## Azure daemon on a persistent volume — since tick 4326
+
+- Revision `arc-groundseg--0000002` (image v2) keeps the database and `policy.json` on the Azure Files share `arc-groundseg` at `/mnt/arc` (details in `deploy/AZURE_DEPLOY.md`). Restarts keep `launch_hold`, campaigns and the stream cursor.
+- Cut-over: revision 1 stopped at tick ~4292, revision 2 up at tick 4326; the new database starts at 4326 (no history before). Azure briefly rescheduled revision 1 during the update (~10 s); it logged nothing and was deactivated again.
+- `policy.json` on the share has `launch_enabled: false`, unchanged. Verified at tick 4354: `/status` healthy, epoch 9, ticks advancing, `/mcp` 401.
+- New settings: `GROUNDSEG_POLICY`, `GROUNDSEG_DB_JOURNAL` (tests in `tests/test_config.py`).
+- Cost to know: a restart longer than ~40 s makes the daemon take one metered snapshot on reconnect.
+
+## State at tick ~4600 — no assets in orbit, power market collapsed (orchestrator session, 2026-12-12)
+
+- **Server restarted, stream epoch 9 -> 10 at tick ~4485.** The daemon set `launch_hold` and took one metered compact snapshot (cost not itemised). Mission Control event at t4474: "restored station-c5 at geo_ring to 100% health + $25,000 buffer credit".
+- **We own no assemblies.** Our daemon scrapped `asm-38404` (station-c5, GEO) at health 0.07 at tick 4456 under `scrap_below_health: 0.08`, 18 ticks before that restore; the restore did not bring it back. The MEO satellites `asm-38575` / `asm-39229` were already gone before tick 4094 (not in the snapshot).
+- NEV $3.74M (cash $3.32M), unchanged since tick ~3255. Kits `kit-37206` (ComputeSat-B) and `kit-38207` (FoundrySat-A) still on the pad. ~108 t metals, ~72 t parts, 2.3 t avionics in `leo_return`.
+- **Owner lifted the spending freeze** with the rule: only spend on things very likely to raise the NEV rate. Nothing qualifies today:
+  - beamed energy clears at **$156/MWh** (supply 434 vs capacity 136): a GEO PowerSat earns ~$560/tick new and ~$400k over its life against ~$450k+ cost. Below the playbook's $250 stop line.
+  - compute saturated 9.6x ($85).
+  - the `leo_return` order book has ~1,000 t of metals and 150 t of parts for sale from other teams and no buyers, so our stockpile cannot be sold.
+  - rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. That is the open opportunity, but it needs off-Earth mining (Task 2).
+- `launch_enabled` stays false on the share until a campaign passes the payback test; `launch_hold` (epoch 10) also stays until flight software is requalified against the new build.
+- New: operator inbox on the Azure daemon and a 5-minute cap on resync snapshots (image v3, `deploy/AZURE_DEPLOY.md`). Backfill `KeyError('stream_epoch')` fixed in code, ships with the next image.

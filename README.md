@@ -53,3 +53,62 @@ campaign template).
   stations lose ~1.5% health per tick and unpowered stages are destroyed. Scrap spent
   stages on arrival; put stations in `meo_ring` or higher.
 - The twin matches the server stand closely (orbit and booster downrange within ~1%).
+
+## Strategy agent (board task 5)
+
+`groundseg/strategy/` is a Claude Fable 5.2 agent that sits above the daemon. Every 45 s, and
+sooner when a new failed receipt or alert event appears, it reads state, asks Claude for a short
+assessment and at most one proposal, and logs the decision. It never sends sim actions and never
+uses the team token or the metered telemetry endpoints.
+
+```bash
+pip install anthropic azure-cosmos azure-identity
+```
+```bash
+echo 'ANTHROPIC_API_KEY=sk-ant-...' >> .env      # gitignored
+```
+```bash
+az login --tenant 9f02a255-40c7-4a36-90e2-bf77ca500020 --use-device-code   # for the Cosmos log
+```
+```bash
+python -m groundseg.strategy.agent               # loop
+```
+```bash
+python -m groundseg.strategy.agent --once --dry-run   # one decision, no request file
+```
+
+- **State** comes from the first source that works: `ARC_STATUS_URL` (the team `/status` JSON),
+  `data/groundseg.db` opened read-only, or `coordination/STATE.md` from `origin/main`. Live export
+  prices and the leaderboard come from the free public endpoints, cached for two minutes.
+- **Decision log**: every wake is one record with `tick`, `ts`, `summary`, `reasoning`, `proposal`,
+  `model`. Judges can read it in the Azure portal: Cosmos DB `astroridge-cosmos-dafa2e` > Data
+  Explorer > `swarm` > `decisions` > Items. A copy is appended to `analysis/decisions.jsonl`
+  (gitignored). Cosmos access is your Entra sign-in; there are no keys.
+- **Proposals** become `coordination/requests/<UTC>-strategy-<slug>.json` in the `CLAUDE.md` format.
+  Bounds are enforced in code (`strategy/requests.py`): action kinds must exist in
+  `spacerace-docs/schema.json`; credit, dealings with other companies and deletions are never
+  proposed; at most 4 actions and `--cost-cap` (default $50,000); no duplicates; one request per
+  10 minutes. The agent writes the file but does not commit it: whoever runs it pushes requests.
+- **Cost**: about 4,200 input and 1,000 output tokens per decision at `--effort low`, roughly
+  $0.07, so about $6 an hour at the default interval. Raise `--interval` to spend less.
+
+### Debris and market watcher
+
+`groundseg/strategy/watcher.py` has no model in it. Every 60 s it reads the free public
+`/v1/catalog` and `/v1/market/macro` (no team token), stores each sample in `analysis/watch.db`
+(gitignored), and raises an alert when:
+
+- a shell's collision risk crosses 25%, 50% or 75%, or gains 10 points within 150 ticks;
+- a market's supply crosses 1x or 2x demand capacity, or its price falls 15% within 150 ticks.
+
+The same alert is not repeated within 300 ticks. Alerts go to `analysis/alerts.jsonl`, and to
+Cosmos `swarm/alerts` (same place in Data Explorer as `decisions`; `--no-cosmos` keeps them local). The strategy agent reads the
+watcher's trend summary on every wake and is woken early by a new alert.
+
+```bash
+python -m groundseg.strategy.watcher                   # loop
+```
+```bash
+python -m groundseg.strategy.watcher --once --no-cosmos   # one sample, print the summary
+```
+

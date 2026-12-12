@@ -242,3 +242,48 @@ az containerapp revision deactivate --resource-group hack-rg --name arc-groundse
   a mounted volume (`GROUNDSEG_DB` pointing at it).
 - The spending freeze is baked into the image. Lifting it needs a new image and 1yh's
   approval.
+
+## Persistent database and policy (image v2, revision arc-groundseg--0000002)
+
+The app mounts the Azure Files share `arc-groundseg` (storage account `astroridgestdafa2e`,
+registered in `arc-env` as storage `arcdata`, mount option `nobrl`) at `/mnt/arc`:
+
+| Variable | Value | Why |
+| :- | :- | :- |
+| `GROUNDSEG_DB` | `/mnt/arc/groundseg.db` | database survives restarts |
+| `GROUNDSEG_DB_JOURNAL` | `DELETE` | WAL needs shared memory, which SMB shares lack |
+| `GROUNDSEG_POLICY` | `/mnt/arc/policy.json` | policy changes need no new image |
+
+Change the policy only with the owner's approval, then upload it and restart the revision:
+
+```bash
+az storage file upload --account-name astroridgestdafa2e --share-name arc-groundseg \
+  --source policy.json --path policy.json --account-key "$(az storage account keys list -g hack-rg -n astroridgestdafa2e --query '[0].value' -o tsv)"
+```
+
+The app runs in **multiple-revision mode** (since revision 3). In single mode a template
+update reactivated the old revision for ~10 s, a second writer. To roll out: deactivate
+the running revision, wait for zero replicas, then update; the old one stays off.
+
+A restart now resumes from the stored cursor. If the app was down for longer than the
+stream's 16-tick ring (about 40 s), the daemon takes one metered snapshot ($200-5,000) on
+reconnect, at most one per 5 minutes.
+
+## Operator inbox (image v3, revision arc-groundseg--0000003)
+
+`GROUNDSEG_INBOX=/mnt/arc/inbox`. To hand the daemon work, upload one JSON file per request
+(format in `groundseg/control/inbox.py`: `campaign`, `actions`, `snapshot`, `stand_flight`,
+`stand_autonomy`). The daemon takes it on the next pulse and moves it to `inbox/done/`
+with the outcome under `"result"`; `actions` results gain receipts once they settle.
+`snapshot` and stand runs are metered and run exactly once per file name.
+
+```bash
+KEY=$(az storage account keys list -g hack-rg -n astroridgestdafa2e --query '[0].value' -o tsv)
+az storage file upload --account-name astroridgestdafa2e --account-key "$KEY" \
+  --share-name arc-groundseg --source req.json --path inbox/20261212T2300-probe.json
+az storage file download --account-name astroridgestdafa2e --account-key "$KEY" \
+  --share-name arc-groundseg --path inbox/done/20261212T2300-probe.json --dest result.json
+```
+
+Anyone with the storage key can make the daemon act, including spend: the key is the
+operator credential. Campaigns still wait for `launch_enabled` and a clear `launch_hold`.

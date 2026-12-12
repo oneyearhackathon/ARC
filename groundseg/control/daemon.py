@@ -24,9 +24,10 @@ from ..astro import kepler
 from ..client import ApiError, Client
 from ..db import DB
 from ..ingestor import Ingestor
+from .inbox import Inbox
 
 log = logging.getLogger("daemon")
-POLICY_PATH = config.ROOT / "data" / "policy.json"
+POLICY_PATH = config.POLICY_PATH
 
 DEFAULT_POLICY = {
     "launch_enabled": False,          # master switch for spending cash on launches
@@ -46,6 +47,7 @@ DEFAULT_POLICY = {
         "propellant": {"lox": 414.07, "lch4": 90.2, "lh2": 15.73},
     },
 }
+RESYNC_MIN_INTERVAL_S = 300   # at most one metered resync snapshot per 5 minutes
 STEPS = ("order", "load", "launch", "deploy", "activate", "done")
 
 
@@ -72,6 +74,7 @@ class Daemon:
         self.queue = []          # [(key, actions, callback_name, ctx)]
         self.fresh_receipts = []
         self.home = None
+        self.inbox = Inbox(self)
 
     # -- plumbing ----------------------------------------------------------
     def on_resync(self, reason):
@@ -82,8 +85,8 @@ class Daemon:
             self.db.kv_set("launch_hold", f"stream epoch reset ({reason}); requalify flight software")
             log.error("LAUNCH HOLD set: %s", self.db.kv_get("launch_hold"))
         last = self.db.kv_get("last_resync_ts", 0)
-        if time.time() - last < 60:
-            return  # one metered snapshot per incident, not one per reconnect attempt
+        if time.time() - last < RESYNC_MIN_INTERVAL_S:
+            return  # caps a restart loop at one metered snapshot per 5 minutes
         self.db.kv_set("last_resync_ts", time.time())
         log.warning("cold-recovery resync requested (%s); taking one metered snapshot", reason)
         try:
@@ -175,6 +178,7 @@ class Daemon:
         pol = load_policy()
         self._settle(tick)
         self.watchdog(pulse, pol)
+        self.inbox.poll(tick)
         self.campaigns(pulse, pol)
         self._flush(tick)
         if tick % max(1, int(pol["market_poll_ticks"])) == 0:
@@ -346,6 +350,9 @@ class Daemon:
             c["step"] = "done"
             c["failed"] = why
         self._save_campaign(c)
+
+    def cb_inbox(self, ctx, receipts, err):
+        self.inbox.settle(ctx["file"], receipts, err)
 
     def cb_order(self, ctx, receipts, err):
         c = self._camp(ctx["cid"])

@@ -228,3 +228,17 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Since the server restart at tick 6426 (stream epoch 12 -> 13; `launch_hold` set again, one resync snapshot taken by the daemon) cash falls $10.70 or $21.40 on five ticks out of every eight: about $80 per 8-tick window, **roughly $35k by match end** if it continues. Before the restart it was about $10 per window.
 - It is not the Azure daemon (its log shows one snapshot at the restart and nothing else; stream packets are 400 bytes) and not a process on the owner's laptop (only the free-endpoint watcher runs there). The pattern is one telemetry pull per tick with the first few in each 8-tick window free.
 - **Every teammate and session: stop anything that calls `/v1/company/telemetry`, `/v1/company/state` or the hosted MCP's `get_company_telemetry` / `poll_company_stream`, and disconnect the hosted `spacerace` MCP from sessions that do not need it.** Say here what you stopped so we can see which one it was.
+
+## Owner decisions and the launch case — tick 6,710 (15:45 PST, orchestrator)
+
+- **Owner, 15:42 PST:** the hosted `spacerace` MCP stays connected for the hackathon, and small metered leaks from the team's dashboards are accepted. The request above to disconnect it is withdrawn. Priority is new revenue, not savings.
+- **Server restarted again at tick 6426 (stream epoch 13).** `launch_hold` is set; sell orders survived.
+- **Sales since the last report:** `geo_ring` 1 t parts at $9,000 and 0.15 t avionics at $40,000 to co-36922 (+$15k cash). Metals re-priced twice to stay first in line: now 83 t at $555 (`ord-60097`) after a rival listed 500 t at $560. Avionics unchanged (1.0 t at $30,500, 1.3 t at $33,000).
+- **GEO is gone as a destination:** 453 t of debris, 100% collision risk. Beamed supply fell to 62 MWh/tick and has recovered to 106 (capacity 146); price $326/MWh.
+- **MEO power satellites, recomputed with prices fetched at tick 6710** (MEO risk 9.0%, falling: 28% at handoff, 12.4% at tick 6330):
+  - Costs: new lifter $199k (no recovered core in stock), reused-core lifter about $125k, launch propellant about $90k per flight, PowerSat-M1 kit $97k. Two satellites on three flights: about $950k. Each further satellite: about $365k.
+  - Revenue per satellite: about $1,010/tick at full health; health loss about 0.10%/tick at 9% risk; lifetime revenue about $475k. Two satellites: about $950k.
+  - **Verdict today: break-even before failure risk (about 10% per flight, each about $300k). Does not pass the payback test. No spend.**
+  - **Trigger:** at MEO risk of 6% or less with price at or above $300, lifetime revenue is about $750–850k per satellite against $365–475k cost, payback about 500 ticks. That passes, if it happens before about tick 7,500. The watcher now alerts on MEO risk bands.
+  - Order of work if it triggers: flight-software check against the live build, $2,000 stand run, image v5 for `clear_hold`, raise the relay peering ceiling, then the campaign.
+- Every other revenue idea checked and rejected with numbers: hauling parts to the `leo_return` buyer (about $160k back per $280k launch), flying the ComputeSat kit (dies in LEO in about 70 ticks), buying in orbit to resell (NEV values goods at about 16% of base price).

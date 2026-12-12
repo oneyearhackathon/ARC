@@ -192,6 +192,12 @@ class DB:
         self.x("INSERT OR REPLACE INTO kv VALUES(?,?)", (k, json.dumps(v)))
 
     def save_snapshot(self, tick, kind, data):
+        # The server echoes the team token (team.team_hash) and member emails in state
+        # snapshots. Never persist them: the database is exposed read-only over MCP.
+        if isinstance(data, dict) and isinstance(data.get("team"), dict):
+            data = dict(data)
+            data["team"] = {k: v for k, v in data["team"].items()
+                            if k in ("company_id", "name", "archetype", "home_spaceport_id")}
         self.x("INSERT INTO snapshots VALUES(?,?,?,?)",
                (time.time(), tick, kind, json.dumps(data, separators=(",", ":"))))
 

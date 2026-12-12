@@ -62,3 +62,17 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - `ascent.py`: stage 1 may pitch above the velocity vector within a q-alpha budget (`QA_FRAC` 0.15 of the max-q limit, cap `UP_MAX` 14 deg); staging on the recovery reserve waits until q < 2.5 kPa (else burns into the reserve down to 4 t); stage 2 respects the same q-alpha budget while still in the atmosphere.
 - Twin results at azimuth 51: old guidance reached orbit 0/8 at 88.9% thrust and 6/8 at 92%; new guidance 8/8 from 85% to 105% (payload 7.5 and 13.4 t, shear 5/25 m/s, density +-8%), booster recovered in all. 150-case Monte Carlo (thrust 80-106%, shear 0-30, density +-12%): no orbit failure above ~84% thrust; all 10 failures were below 84%. Nominal flight unchanged (Max-Q 27.0 kPa, booster 1.58 m/s).
 - Not yet done: a paid stand run of the new program ($2,000; the stand cannot inject an engine-out, so it would only confirm the nominal case). The daemon will upload the new program automatically on the next campaign (content-addressed name).
+
+## Handover to Azure — cloud-session daemon STOPPED at tick 3562
+
+- The daemon in cloud session `session_01HW58B225z5tcDZ3cvGsED9` is stopped (last ingested seq 4471, epoch 9). Nothing in that session writes to the sim any more. Do not restart it without saying so here.
+- Branch `claude/tender-edison-w3zgh0` is ready to build: `Dockerfile` pins `websockets==17.4` (step 3 of the Azure prompt is already done); the pinned packages install, `deploy/server.py` serves `/status`, `/healthz` and a 401 on `/mcp` without the token against an empty database, and the 9 tests pass under them.
+- Changes made for the move:
+  - `db.save_snapshot` now drops everything in `team` except id/name: the server echoes the **team token** (`team.team_hash`) and member emails in state snapshots, and the database is readable over the MCP `query` tool.
+  - Ingestor no longer treats a page without `stream_epoch` as an epoch reset (that caused spurious launch holds and paid snapshots).
+  - Campaign ids carry a timestamp (`c1-DDHHMMSS`). The server remembers idempotency keys, a fresh database restarts the counter, and re-used keys are silently ignored.
+  - `/status` also reports `healthy`, `stream_epoch`, `last_seq`, `last_tick`, `launch_enabled`, `launch_hold`.
+- Things to know about the Azure daemon:
+  - It starts with an empty database: no history before its first tick, no campaigns, no `launch_hold`. A first boot takes no paid snapshot.
+  - Container storage is ephemeral. A restart wipes the database, including `launch_hold` and any campaign in progress. Do not start a launch campaign on Azure until the database sits on a mounted volume (set `GROUNDSEG_DB` to a path on it).
+  - `data/policy.json` is baked into the image with `launch_enabled: false`. Lifting the freeze means building a new image (or mounting the file), with the owner's approval.

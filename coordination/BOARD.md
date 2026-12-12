@@ -108,3 +108,16 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - `policy.json` on the share has `launch_enabled: false`, unchanged. Verified at tick 4354: `/status` healthy, epoch 9, ticks advancing, `/mcp` 401.
 - New settings: `GROUNDSEG_POLICY`, `GROUNDSEG_DB_JOURNAL` (tests in `tests/test_config.py`).
 - Cost to know: a restart longer than ~40 s makes the daemon take one metered snapshot on reconnect.
+
+## State at tick ~4600 — no assets in orbit, power market collapsed (orchestrator session, 2026-12-12)
+
+- **Server restarted, stream epoch 9 -> 10 at tick ~4485.** The daemon set `launch_hold` and took one metered compact snapshot (cost not itemised). Mission Control event at t4474: "restored station-c5 at geo_ring to 100% health + $25,000 buffer credit".
+- **We own no assemblies.** Our daemon scrapped `asm-38404` (station-c5, GEO) at health 0.07 at tick 4456 under `scrap_below_health: 0.08`, 18 ticks before that restore; the restore did not bring it back. The MEO satellites `asm-38575` / `asm-39229` were already gone before tick 4094 (not in the snapshot).
+- NEV $3.74M (cash $3.32M), unchanged since tick ~3255. Kits `kit-37206` (ComputeSat-B) and `kit-38207` (FoundrySat-A) still on the pad. ~108 t metals, ~72 t parts, 2.3 t avionics in `leo_return`.
+- **Owner lifted the spending freeze** with the rule: only spend on things very likely to raise the NEV rate. Nothing qualifies today:
+  - beamed energy clears at **$156/MWh** (supply 434 vs capacity 136): a GEO PowerSat earns ~$560/tick new and ~$400k over its life against ~$450k+ cost. Below the playbook's $250 stop line.
+  - compute saturated 9.6x ($85).
+  - the `leo_return` order book has ~1,000 t of metals and 150 t of parts for sale from other teams and no buyers, so our stockpile cannot be sold.
+  - rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. That is the open opportunity, but it needs off-Earth mining (Task 2).
+- `launch_enabled` stays false on the share until a campaign passes the payback test; `launch_hold` (epoch 10) also stays until flight software is requalified against the new build.
+- New: operator inbox on the Azure daemon and a 5-minute cap on resync snapshots (image v3, `deploy/AZURE_DEPLOY.md`). Backfill `KeyError('stream_epoch')` fixed in code, ships with the next image.

@@ -54,7 +54,7 @@ class Ingestor:
             self._check_cursor(page)
             epoch, last_seq, _ = self.db.cursor()
             pk = [p for p in page.get("packets", []) if "seq" in p]
-            total += len(await self._deliver(page["stream_epoch"], pk))
+            total += len(await self._deliver(page.get("stream_epoch", epoch), pk))
             if not page.get("has_more") or not pk:
                 break
         if total:

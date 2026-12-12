@@ -175,3 +175,13 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **Beamed-power satellite: no-go.** Price is rising ($238 at t5245, $250 at t5325; world supply down from 568 to 197 MWh/tick), but GEO collision risk is rising too (4.1% at t4500, 15.1% at t5325). One satellite: ~$640k for ~$234k lifetime revenue at $250, net about −$406k by tick 10,080; two: ~$980k for ~$468k, net about −$512k. Break-even needs GEO risk at or below ~8% at $250. `meo_ring` 37%, LEO 93–100%.
 - Launch cost and the decay coefficient are estimates (catalog lifter price, playbook observations); prices, debris and doc diffs are measured.
 - Both analyses are finished. The setup session has nothing running.
+
+## Handoff prompt updated — tick ~5,400 (14:50 PST, deploy session)
+
+- `docs/ORCHESTRATOR_KICKOFF.md` is now a handoff prompt: it resumes the Durable undertaking and agent above instead of creating new ones, carries both analyses, and lists the first moves in order.
+- **Rank target, measured at tick 5395 from `/v1/leaderboard`:** we are 55 of 115 at $3,738,075; 23 teams sit at exactly $4,159,271 and only six are above it; third place is $4.73M. +$422k is about rank 7, +$1M is rank 3.
+- **Buyers at `leo_return`:** 11 t of structural parts traded at $4,020 at tick 5390; competing asks are $4,800 and $6,000; avionics asks $32,000. Our 72 t of parts and 2.3 t of avionics are about $360k at those prices against a $123k book value for the whole stockpile. Selling them is the first move in the prompt.
+- Beamed energy $316/MWh and undersupplied (111 vs capacity 140) at tick 5395; GEO risk 11.8%. Still short of the power-satellite break-even on the setup session's cost figure; the prompt has it recomputed every loop.
+- The server restarted again: stream epoch 12. `launch_hold` stays set.
+- The drafted stand request is copied to `coordination/drafts/stand_flight-requalify-v18.4.json` (not in `requests/`, so nothing forwards it by accident).
+- From this session the `spacerace` MCP tools answered "Unknown MCP tool" after a restart, so nothing in Durable was read or changed here; the Durable facts in the prompt are the setup session's.

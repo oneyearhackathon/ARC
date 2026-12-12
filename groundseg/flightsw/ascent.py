@@ -19,7 +19,18 @@ def step(telem, mem):
         return {"throttle": 0.0, "pitch_deg": 0.0}
     alt = telem["alt_m"]
     r = telem["r_m"]
-    mu = telem["body_mu_m3_s2"]
+    # v18.3 servers do not send body_mu_m3_s2: fall back to the constant, then to g*r^2
+    mu = telem.get("body_mu_m3_s2", 0.0)
+    if mu <= 0.0:
+        body = telem.get("body_id", "earth")
+        if body == "earth":
+            mu = 3.986004418e14
+        elif body == "moon":
+            mu = 4.9048695e12
+        elif body == "mars":
+            mu = 4.282837e13
+        else:
+            mu = telem.get("local_g_ms2", 9.80665) * r * r
     rb = telem["body_radius_m"]
     vr = telem["v_radial_ms"]
     vt = telem["v_tangential_ms"]

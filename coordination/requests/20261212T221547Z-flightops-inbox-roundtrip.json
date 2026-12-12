@@ -1,0 +1,32 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Prove the request -> Azure inbox -> receipt path end to end with an action that must be rejected.",
+  "actions": [
+    {
+      "kind": "scrap_assembly",
+      "assembly_id": "asm-does-not-exist"
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Rejected actions are free (NEV_PLAYBOOK, 'Failed actions are free'); the id does not exist.",
+  "urgency_ticks": 50,
+  "forwarded": {
+    "inbox_file": "20261212T221547-20261212T221547Z-flightops-inbox-roundtrip.json",
+    "ts": "2026-12-12T22:15:48Z"
+  },
+  "result": {
+    "ok": false,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T221547-20261212T221547Z-flightops-inbox-roundtrip",
+    "tick": 4652,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": false,
+        "summary": "unknown assembly 'asm-does-not-exist'",
+        "tick": 4653
+      }
+    ]
+  }
+}

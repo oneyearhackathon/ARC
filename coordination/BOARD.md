@@ -15,10 +15,13 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 1 | Reentry capsule: parametric design, `atmospheric_reentry` controller, twin regime, one stand run | GNC & Twin | — | open |
 | 2 | Zero-g manufacturing case: verify the fibre recipe, shipyard module needs, whether Earth-bought inputs sell as exports, price impact | Markets & Strategy | — | open |
 | 3 | Pick the destination for Lifter-2 + two-cluster compute kit (debris trend, sunlight, pass coverage) and request the launch | Flight Ops | — | open |
-| 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B | claimed |
+| 4 | `/status` endpoint + JSON logs + Dockerfile; deploy one replica on Azure Container Apps | Platform | Teammate B / orchestrator session | done (revision 3, persistent share, inbox) |
 | 5 | Fable strategy agent woken every 15–60 s and on failure/RFP events; writes a decision log; proposes bounded changes as requests (needs Anthropic key) | Markets & Strategy | Cody (Claude session) | review |
 | 8 | Durable Swarm API: mirror campaign states as durable workflows advanced by receipts (needs Durable token, endpoint, starter repo) | Platform | — | open |
 | 9 | Read-only MCP server over `groundseg.db` for all agents | Platform | — | open |
+| 10 | Supply-gap case: rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. What is the cheapest reachable feedstock (asteroid/lunar mining, refining chain, transport), and can it pay back before tick 10,080? Free work: docs, twin, rejected-action probes | Markets & Strategy | — | open |
+| 11 | Requalify flight software on the epoch-10 server build: check `/SKILL.md` telemetry keys against `tests/test_twin.py`; plan the $2,000 stand run only together with a launch that passes the payback test | GNC & Twin | — | open |
+| 12 | Ship image v4 (backfill fix from PR #12) at the next planned restart; one metered resync snapshot is expected | Platform | — | open |
 | 6 | Beamed-power station design and economics at reachable shells | Markets & Strategy | — | open |
 | 7 | Orbital transfer capability to `meo_ring` (self-propelled station or larger launcher) | GNC & Twin | — | open |
 

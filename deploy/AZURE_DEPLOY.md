@@ -23,8 +23,8 @@ orchestrator") first.
 
 ## Facts
 
-- Azure: tenant `9f02a255-40c7-4a36-90e2-bf77ca500020`, subscription
-  `93eba0ac-8bb3-4065-9742-bca2b698589a`, resource group `hack-rg`, region `westus3`,
+- Azure: tenant and subscription IDs are not kept in this public repo; ask the account owner or run `az account show`. Tenant `<tenant-id>`, subscription
+  `<subscription-id>`, resource group `hack-rg`, region `westus3`,
   registry `astroridgeacrdafa2e`, Container Apps environment `arc-env`.
 - Build from branch `claude/tender-edison-w3zgh0` (or `main` once pull request #5 has
   merged — check that `Dockerfile` contains `websockets==17.4` either way).
@@ -38,9 +38,9 @@ orchestrator") first.
 az account show --query "{user:user.name, subscription:id}" -o json
 ```
 
-Expected: user `1yh@kadariyaramangmail.onmicrosoft.com`, subscription
-`93eba0ac-8bb3-4065-9742-bca2b698589a`. If not: `az login --tenant 9f02a255-40c7-4a36-90e2-bf77ca500020`
-then `az account set --subscription 93eba0ac-8bb3-4065-9742-bca2b698589a`.
+Expected: user `<your-user>@<tenant-domain>`, subscription
+`<subscription-id>`. If not: `az login --tenant <tenant-id>`
+then `az account set --subscription <subscription-id>`.
 
 ```bash
 docker version

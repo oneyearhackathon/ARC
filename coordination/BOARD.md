@@ -39,3 +39,11 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **Recipe that got them there:** 3 launches (2 kits + 4.6 t hydrolox each, 1 propellant-only), spent-stage leftovers moved with `transfer_propellant`, then `launch_transit` to `geo_ring` with `tof_hours: 24` (server needs 3,990 m/s, 12.3-12.4 t; at tof 5.3 h it wants 4,827 m/s). The server's transfer cost ignores phasing: it is Hohmann + combined plane change, cheaper with longer tof up to ~12-24 h. LH2 boils out of satellite tanks in ~90 ticks: load and depart in the same tick. Load LOX and LH2 together (ratio check).
 - **Stockpile:** ~44 t metals and ~29 t structural parts at `leo_return` from scrapped stages.
 - **Spending freeze (owner instruction, tick ~2215):** `data/policy.json` has `launch_enabled: false`. No purchases until a human lifts it.
+
+## Flight Ops log — ticks 2390–2540
+
+- Owner approved "spend a little" (tick ~2400). Two flights (c7 kit + propellant, c8 propellant only, ~$560k total) put PowerSat-M1 (bp-38544, 14.5 t tank) asm-38575 into `meo_ring`: `launch_transit` tof 24 h, 4,208 m/s, 13.53 t. It earns ~$1,300/tick at health 0.97.
+- GEO satellites decay ~0.06%/tick from debris (asm-38334 0.39, asm-38404 0.77). `repair_assembly` off-Earth needs a co-located Fabricator/ShipyardCore/rover plus structural parts. New satellites go to MEO.
+- The epoch-reset launch hold fired at tick 2426 and held c8 on the pad; server was still v18.3, hold cleared by hand without a new stand run.
+- Lesson: move stage leftovers and fuel the satellite in the same tick the tanker arrives; `launch_transit` pulls the missing propellant from node inventory itself. Waiting ~70 ticks boiled off 2 t and left 11 t unused on the tanker.
+- Stockpile at `leo_return`: ~86 t metals, ~57 t structural parts. Spending frozen again (`launch_enabled: false`).

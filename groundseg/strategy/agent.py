@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 import anthropic
 
 from groundseg import config  # noqa: F401  (loads .env, incl. ANTHROPIC_API_KEY)
-from groundseg.strategy import state
+from groundseg.strategy import state, watcher
 from groundseg.strategy.decisions import CREATE_HINT, DecisionLog
 from groundseg.strategy.requests import DENY_KINDS, MAX_ACTIONS, RequestWriter
 
@@ -39,6 +39,9 @@ killed our hardware. Check the debris figures before recommending any destinatio
 - Export markets saturate fast (compute fell from $554 to under $230). Prefer markets with little supply \
 and re-check the price in the state before any commitment.
 - The team keeps at least $1.5M cash in reserve. Spending is decided by the orchestrator and the humans.
+- "watcher" gives the trend: change_pts is the change in collision risk over over_ticks, and \
+recent_alerts lists threshold crossings. A shell that is rising fast is unsafe even if its level is still low. \
+If watcher is null you have no trend; say so.
 - State may be minutes old; say so when a recommendation depends on something that could have changed.
 
 Proposals:
@@ -98,6 +101,8 @@ def build_prompt(company, markets, recent, reason, cost_cap):
         "company": company,
         "debris_tonnes_collision_pct_flux": sections.get(next((k for k in sections if k.startswith("Orbital debris")), ""), []),
         "export_markets_live": markets.get("macro"),
+        # trend and alerts from the debris/market watcher; null when it is not running
+        "watcher": watcher.summary(),
         "leaderboard": {k: markets.get(k) for k in ("leaderboard_top", "our_rank", "companies", "public_tick")},
         "open_requests": open_requests(),
         "your_recent_decisions": recent[-4:],
@@ -143,11 +148,11 @@ def run(args):
     recent, last_sig, last_decision, n = [], None, 0.0, 0
     while True:
         company = state.read_company()
-        sig = state.trigger_signature(company)
+        sig = state.trigger_signature(company) + "#" + watcher.alert_signature()
         now = time.time()
         new_trouble = last_sig is not None and sig != last_sig
         if now - last_decision >= args.interval or new_trouble or args.once:
-            reason = "new failed receipt or alert event" if new_trouble else "scheduled wake"
+            reason = "new failed receipt, alert event or watcher alert" if new_trouble else "scheduled wake"
             last_sig, last_decision = sig, now
             markets = state.read_markets()
             tick = max(company.get("tick") or 0, markets.get("public_tick") or 0)

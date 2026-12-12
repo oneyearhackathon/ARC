@@ -21,7 +21,7 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 | 9 | Read-only MCP server over `groundseg.db` for all agents | Platform | — | open |
 | 10 | Supply-gap case: rare metals ($105k/t) and zero-g manufacturing ($175k/t) have zero world supply. What is the cheapest reachable feedstock (asteroid/lunar mining, refining chain, transport), and can it pay back before tick 10,080? Free work: docs, twin, rejected-action probes | Markets & Strategy | — | open |
 | 11 | Requalify flight software on the epoch-10 server build: check `/SKILL.md` telemetry keys against `tests/test_twin.py`; plan the $2,000 stand run only together with a launch that passes the payback test | GNC & Twin | — | open |
-| 12 | Ship image v4 (backfill fix from PR #12) at the next planned restart; one metered resync snapshot is expected | Platform | — | open |
+| 12 | Ship image v5 after judging: adds the `clear_hold` inbox request, without which `launch_hold` can only be cleared by `az containerapp exec`. Deactivate revision 4 first; keep downtime under ~40 s to avoid a paid resync | Platform / Flight Ops | — | open |
 | 6 | Beamed-power station design and economics at reachable shells | Markets & Strategy | — | open |
 | 7 | Orbital transfer capability to `meo_ring` (self-propelled station or larger launcher) | GNC & Twin | — | open |
 

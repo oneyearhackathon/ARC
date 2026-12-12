@@ -104,6 +104,17 @@ class TestInbox(unittest.TestCase):
         self.assertFalse(self.result("p.json")["ok"])
         self.assertEqual(self.d.client.calls, [])
 
+    def test_clear_hold_needs_evidence(self):
+        self.d.db.kv_set("launch_hold", "stream epoch reset")
+        self.drop("h1.json", {"kind": "clear_hold"})
+        self.box.poll(10)
+        self.assertFalse(self.result("h1.json")["ok"])
+        self.assertEqual(self.d.db.kv_get("launch_hold"), "stream epoch reset")
+        self.drop("h2.json", {"kind": "clear_hold", "evidence": "stand run at tick 5000 passed on v18.5"})
+        self.box.poll(11)
+        self.assertEqual(self.result("h2.json")["cleared"], "stream epoch reset")
+        self.assertIsNone(self.d.db.kv_get("launch_hold"))
+
     def test_unknown_kind_rejected(self):
         self.drop("u.json", {"kind": "launch_everything"})
         self.box.poll(10)

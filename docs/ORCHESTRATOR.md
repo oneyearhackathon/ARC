@@ -24,7 +24,8 @@ with access to `hack-rg`):
 | Execute a request | `python -m groundseg remote submit coordination/requests/<file>.json` |
 | Collect its receipts | `python -m groundseg remote results` (writes `"result"` into the request file) |
 | Start a launch campaign, buy a snapshot, run a stand | a request with `"kind": "campaign"` / `"snapshot"` / `"stand_flight"` (formats in `groundseg/control/inbox.py`) |
-| Change the policy | upload `policy.json` to the share and restart the revision (`deploy/AZURE_DEPLOY.md`) |
+| Change the policy | upload `policy.json` to the share (`deploy/AZURE_DEPLOY.md`); the daemon re-reads it every pulse, no restart |
+| Clear `launch_hold` after requalifying | a request with `"kind": "clear_hold"` and `"evidence"` (needs image v5, board task 12) |
 
 Agents in other sessions point the strategy agent and their own reads at a pulled copy
 (`GROUNDSEG_DB=data/remote.db`) or at `coordination/STATE.md`; never at the metered endpoints.

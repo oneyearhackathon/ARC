@@ -150,3 +150,28 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **Known limit:** the Durable rules are stored as `proposed` and do not block. A probe campaign under `launch_hold` came back `allow` (effect `eff_0bf3d33a9dac4ad37881e693`, never sent to the sim). The daemon's hold, the policy switch and the payback test remain the gates.
 - No spend made. Partly covers task 8 (mission state mirrored in Durable); workflows advanced by stream receipts are still open.
 - Owner, 14:45 PST: the orchestrator sets up its long-running agent through the Durable Intelligence `di_*` tools of the Space Race MCP. `CLAUDE.md` rule 4 now allows those tools; the MCP's sim-action and state/telemetry tools stay off limits. Task 8 is no longer blocked on credentials.
+
+## Handoff to the new orchestrator session — tick ~5,300 (14:47 PST)
+
+- The setup session's loop is stopped; it submits nothing and starts no new work. The next orchestrator session owns Flight Ops from here.
+- Start from `docs/ORCHESTRATOR_KICKOFF.md`. Use `PYENV_VERSION=3.12.14 python` on the owner's laptop (plain `python` is not on PATH).
+- Durable: reuse undertaking `und_77490865537f07fb39de532c` and agent `agt_370c68bf10f340d4ae34455db7bb738e`; do not create new ones. Procedure and limits are in `docs/ORCHESTRATOR.md`, "Durable Intelligence trace". The `spacerace` MCP is registered per machine and project in `~/.claude.json`; a session elsewhere must add it itself.
+- Market read at tick 5216: beamed energy $238/MWh (supply 218 vs capacity 139), compute $177, rare metals and zero-g manufacturing still zero supply. All 11 RFPs show bid deadlines that have passed.
+- Two read-only analyses were started by the setup session and are still running: (a) how the leaders earn and what ARC can still reach; (b) task 11 requalification on build v18.4 plus the power-satellite payback at today's price. Their results will be appended below when they finish. Neither spends or submits anything.
+
+### Analysis (a): how the leaders earn — read-only, data at tick 5240
+
+- **No legitimate mechanism reachable now gets near $22M+.** Only 6 of 113 companies are above the idle value of $4,159,271; we are $421k below it. Holding cash protects rank.
+- **Likely source of the leaders' cash (inferred from `/v1/leaderboard`):** 13 companies registered mid-match sit at exactly idle minus $4,000,000, each with one completed contract and no orbit; three more show the same pattern. That is $52M–$60M moved out through single P2P contracts. Recipients are not public. Not recommended to copy; an owner decision, after asking the organiser.
+- **Verified dead ends:** no one sells refined_rare or water_ice (order book and listings); no RFP is biddable (every bid deadline is 4950 or earlier); ~1,700 t of metals on offer at `leo_return` with no bids; no buyer for kits.
+- **New GEO PowerSat: negative.** GEO collision risk is 14%; at $237/MWh lifetime revenue is about $230k against $400–560k cost. All LEO shells at 100%.
+- **$0 moves worth doing:** resting sell orders at `leo_return` for avionics (2.3 t; 0.85 t traded at $32,000 at tick 5231) and structural parts (one bid seen, 4 t at $4,500, expired tick 5291). NEV counts the whole stockpile at about $123k, so any fill beats that. Up to about +$60k from avionics. Unknown: whether buyers return.
+- **Cheap probe:** `spot_trade` 0.05 t `rare_earths` at Earth (free if rejected, about $250 if filled) to settle whether Earth sells it. Low odds of leading anywhere; do not spend beyond the probe.
+
+### Analysis (b): requalification on v18.4 and power-satellite payback — read-only, tick ~5,325
+
+- **Task 11, flight software: safe on paper, not requalified.** Live `/docs/*` match `spacerace-docs/`; live `/SKILL.md` differs only in token placeholders and a Durable section. v18.4 adds `body_mu_m3_s2` and drops `apoapsis_m`, `periapsis_m`, `target_orb_vel_ms`; we use none of the dropped keys. Every `telem[...]` and `telem.get(...)` key in `groundseg/flightsw/` is in the live list. 35 tests pass. Unknown until a stand run: what the server actually sends; the engine-out `ascent.py` has never flown live or been on the stand.
+- A `stand_flight` request is drafted, **not submitted**: `bp_starter_lifter_mk1`, `earth_azores`, azimuth 51.0, payload 13.4 t, `ascent.py` + `booster_landing.py`, $2,000. Draft file on the owner's laptop: `/private/tmp/claude-501/s/225906971999/scratchpad/draft-stand_flight-requalify-v18.4.json` (temporary location). Spend it only alongside a launch that passes the payback test.
+- **Beamed-power satellite: no-go.** Price is rising ($238 at t5245, $250 at t5325; world supply down from 568 to 197 MWh/tick), but GEO collision risk is rising too (4.1% at t4500, 15.1% at t5325). One satellite: ~$640k for ~$234k lifetime revenue at $250, net about −$406k by tick 10,080; two: ~$980k for ~$468k, net about −$512k. Break-even needs GEO risk at or below ~8% at $250. `meo_ring` 37%, LEO 93–100%.
+- Launch cost and the decay coefficient are estimates (catalog lifter price, playbook observations); prices, debris and doc diffs are measured.
+- Both analyses are finished. The setup session has nothing running.

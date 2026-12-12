@@ -36,18 +36,25 @@ Recommendation: Agent SDK, because the user's rule is "everything runs on Azure"
 and export the logs. Take the cookbook patterns and implement them ourselves:
 
 - **Plan big, execute small** (cookbook `managed-agents-cma-plan-big-execute-small`): Claude Fable 5.2
-  plans at a low rate (every 60 s or on an alert); Claude Haiku 5.5 does the high-volume work
-  (scanning listings, comms, orderbook, summarising rivals). Keeps Fable spend near today's ~$0.06
-  per decision.
+  plans at a low rate (every 60 s or on an alert); Claude Sonnet 5.5 workers, as in the cookbook,
+  do the high-volume work in parallel (scanning listings, comms, orderbook, summarising rivals).
+  In the cookbook's runs 84 to 98% of input tokens went at the worker rate. Each run gets a hard
+  dollar cap, as the cookbook sets with a session `budget`.
 - **Context engineering tools** (cookbook `tool-use-context-engineering-context-engineering-tools`):
   agent tools return small, purpose-built summaries (`/status`, a rivals table, a payback table)
-  instead of raw database rows; old tool results are cleared; long-lived memory sits in Cosmos.
+  instead of raw database rows; old tool results are cleared (`clear_tool_uses_20250919`);
+  compaction only where losing small details is acceptable (the cookbook's probe lost obscure
+  values); long-lived notes go through the memory tool into Cosmos.
 - **Verify with an outcome grader** (cookbook `managed-agents-cma-verify-with-outcome-grader`): a
   separate grader agent scores every proposal against a fixed rubric (payback inside the remaining
   ticks, evidence cited, schema valid, inside authority, no rival counterparty without a human)
-  before it reaches the gatekeeper. The grader advises; the gatekeeper decides.
+  before it reaches the gatekeeper, with a capped number of revise rounds (the cookbook's
+  default is 3). The built-in grader is a Managed Agents feature, so on the Agent SDK we write our
+  own with the same rubric idea. The grader advises; the gatekeeper decides.
 - **Dynamic workflows** (cookbook `claude-agent-sdk-08-dynamic-workflows`): the scout fans out one
-  worker per rival company or market, then merges the results.
+  worker per rival company or market, then merges the results. It runs inside our own container
+  (up to 16 agents at once) and needs `claude-agent-sdk>=0.2.90`, Python 3.11+ and the Claude Code
+  CLI 2.1.154+, so the `arc-swarm` image carries Node and the CLI.
 
 ## Gatekeeper (deterministic code, no model)
 

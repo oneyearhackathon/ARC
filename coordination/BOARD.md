@@ -251,3 +251,12 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Stockpile sales since handoff: about $373k parts, $76.5k avionics, $15k metals, $10.4k GEO scraps: about $475k cash for goods NEV had counted at roughly $95k.
 - Left to sell: 83 t metals at `leo_return` ($555, `ord-60097`) and 1.66 t at `geo_ring`. Parts there now trade at $2,914: we sold before the flood.
 - Beamed energy fell back to $297/MWh (supply 139 of 146). MEO launch case unchanged: no spend unless the trigger above fires.
+
+## Trade trial posted before spending — parts flip at `leo_return` (tick ~6,850, 15:53 PST, orchestrator)
+
+- **What:** a resting buy order for 10 t structural parts at `leo_return`, limit $3,600, 400 ticks. If it fills, relist at $5,400 for co-36918.
+- **Why it should pay:** co-36918 has bought parts there every few ticks for 1,000 ticks (about 400 t), paying a $5,454 bid whenever an ask at or under $5,400 exists; latest 80 t at $5,427 at ticks 6827–6835. Sellers sometimes dump far lower (co-37003 sold 62 t at $2,914 at ticks 6787–6795). Trades clear at the midpoint, so an ask of $2,900 against our $3,600 bid costs about $3,250/t.
+- **Cost and payback:** at most $36k of cash in escrow (returned if unfilled). Expected gain about $2,000/t, so about $20k per 10 t, realised within tens of ticks of a fill.
+- **What can go wrong:** co-36918 stops buying after we fill; the parts then count at about $927/t and the loss is up to about $27k. No seller may come at all (cost $0). Fees are 0.5% a side.
+- This is the small paid trial; size goes up only after one full round trip.
+- **Result (tick 6861): rejected, $0 spent.** Receipt: "posting a buy order at 'leo_return' requires an operational assembly at that node". We have no assembly anywhere, so the parts flip is closed to us; an assembly in `leo_return` (100% collision risk) would cost far more than the flip earns. Sell orders need only custody, which is why ours worked. Dead end recorded.

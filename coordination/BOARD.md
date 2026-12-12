@@ -92,3 +92,11 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Image `astroridgeacrdafa2e.azurecr.io/arc-groundseg:v1` (digest `sha256:447019a5…`), built locally (ACR Tasks are not allowed on this subscription), one replica (min 1 / max 1), revision `arc-groundseg--0000001`.
 - Verified at tick 4121: `/status` healthy, epoch 9, ticks advancing, `launch_enabled: false`, `launch_hold: null`; `/mcp` returns 401 without the token.
 - Database is empty before tick 4094 and lives on ephemeral container storage: no launch campaigns from Azure until `GROUNDSEG_DB` sits on a mounted volume.
+
+## Azure daemon on a persistent volume — since tick 4326
+
+- Revision `arc-groundseg--0000002` (image v2) keeps the database and `policy.json` on the Azure Files share `arc-groundseg` at `/mnt/arc` (details in `deploy/AZURE_DEPLOY.md`). Restarts keep `launch_hold`, campaigns and the stream cursor.
+- Cut-over: revision 1 stopped at tick ~4292, revision 2 up at tick 4326; the new database starts at 4326 (no history before). Azure briefly rescheduled revision 1 during the update (~10 s); it logged nothing and was deactivated again.
+- `policy.json` on the share has `launch_enabled: false`, unchanged. Verified at tick 4354: `/status` healthy, epoch 9, ticks advancing, `/mcp` 401.
+- New settings: `GROUNDSEG_POLICY`, `GROUNDSEG_DB_JOURNAL` (tests in `tests/test_config.py`).
+- Cost to know: a restart longer than ~40 s makes the daemon take one metered snapshot on reconnect.

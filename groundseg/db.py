@@ -6,8 +6,9 @@ import sqlite3
 import threading
 import time
 
+from . import config
+
 SCHEMA = """
-PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS packets(
   epoch INTEGER NOT NULL, seq INTEGER NOT NULL, tick INTEGER, kind TEXT, data TEXT,
   PRIMARY KEY(epoch, seq));
@@ -64,6 +65,9 @@ class DB:
         self._lock = threading.RLock()
         self.conn = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         self.conn.row_factory = sqlite3.Row
+        if config.DB_JOURNAL not in ("WAL", "DELETE", "TRUNCATE"):
+            raise ValueError(f"GROUNDSEG_DB_JOURNAL={config.DB_JOURNAL!r}: use WAL, DELETE or TRUNCATE")
+        self.conn.execute(f"PRAGMA journal_mode={config.DB_JOURNAL}")
         self.conn.executescript(SCHEMA)
         self.conn.execute("PRAGMA busy_timeout=5000")
 

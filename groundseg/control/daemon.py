@@ -26,7 +26,7 @@ from ..db import DB
 from ..ingestor import Ingestor
 
 log = logging.getLogger("daemon")
-POLICY_PATH = config.ROOT / "data" / "policy.json"
+POLICY_PATH = config.POLICY_PATH
 
 DEFAULT_POLICY = {
     "launch_enabled": False,          # master switch for spending cash on launches

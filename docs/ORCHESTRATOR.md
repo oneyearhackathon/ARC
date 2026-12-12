@@ -7,7 +7,7 @@ the sim.
 
 Two ready-to-paste kickoff prompts exist. `docs/ORCHESTRATOR_KICKOFF.md` is the current one:
 it carries the owner's 14:40 PST decision that the orchestrator runs without waiting for a
-human, the Azure inbox workflow and the tick-5,000 state. `docs/ORCHESTRATOR_PROMPT.md` is
+human, the Azure inbox workflow, the Durable record to resume and the tick-5,400 state. `docs/ORCHESTRATOR_PROMPT.md` is
 shorter and still tells you to put purchases to the owner first; where they differ, follow
 `CLAUDE.md` rule 8 and the board.
 

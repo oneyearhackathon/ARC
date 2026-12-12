@@ -92,6 +92,14 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Image `astroridgeacrdafa2e.azurecr.io/arc-groundseg:v1` (digest `sha256:447019a5…`), built locally (ACR Tasks are not allowed on this subscription), one replica (min 1 / max 1), revision `arc-groundseg--0000001`.
 - Verified at tick 4121: `/status` healthy, epoch 9, ticks advancing, `launch_enabled: false`, `launch_hold: null`; `/mcp` returns 401 without the token.
 - Database is empty before tick 4094 and lives on ephemeral container storage: no launch campaigns from Azure until `GROUNDSEG_DB` sits on a mounted volume.
+- **Watcher (Cody's session, branch `cody/watcher`, not a board task; my lane only).** Added
+  `groundseg/strategy/watcher.py`: samples debris and export markets from the free public endpoints
+  every 60 s, keeps the trend in `analysis/watch.db`, and alerts on threshold crossings and fast
+  moves. The strategy agent now gets the trend in its prompt and wakes early on a new alert.
+  Verified: 5 new unit tests (20 total pass); live sampling works. Live alerts have fired (e.g. tick 4008: beamed_energy
+  supply crossed 2x demand capacity, price $208). At tick 3849 `leo_equatorial`, `leo_return`,
+  `meo_ring` and `sso_polar` all read 100% collision risk; `geo_ring` 3.1%. Alerts are also written to
+  Cosmos `swarm/alerts` (container created by me, key `/tick`, serverless).
 
 ## Azure daemon on a persistent volume — since tick 4326
 

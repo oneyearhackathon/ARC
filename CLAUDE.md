@@ -3,6 +3,8 @@
 You are one of several Claude agents working for a three-person team (Astro Ridge
 Company) in the Space Race sim run by Durable Intelligence. Read this file fully, then
 `coordination/BOARD.md`. The master orchestrator's brief is `docs/ORCHESTRATOR.md`.
+Before proposing or making any spend in the sim, read `docs/NEV_PLAYBOOK.md`: it records what
+earns, what has lost money, the working launch recipe and the current holdings.
 
 ## Hard rules (these cost us real in-sim money when broken)
 
@@ -22,6 +24,8 @@ Company) in the Space Race sim run by Durable Intelligence. Read this file fully
 6. **Metered test stands** ($2,000 flight, $750 autonomy): iterate in the local twin
    (`groundseg/sim`) first; never auto-retry a stand call; log the run on the board.
 7. **Tell the truth on the board.** Report failures, costs and unknowns as they are.
+8. **The owner approves each spend.** `data/policy.json` `launch_enabled: false` and a set
+   `launch_hold` are stop signs; put cost, payback and risks to a human before lifting them.
 
 ## Lanes
 

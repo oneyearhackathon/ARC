@@ -75,6 +75,16 @@ class Daemon:
 
     # -- plumbing ----------------------------------------------------------
     def on_resync(self, reason):
+        if "epoch" in str(reason):
+            # A new stream epoch means the server restarted, possibly on another build
+            # (v18.4 -> v18.3 at tick 1966 changed flight telemetry and cost us a vehicle).
+            # Nothing launches until a human or the orchestrator requalifies and clears this.
+            self.db.kv_set("launch_hold", f"stream epoch reset ({reason}); requalify flight software")
+            log.error("LAUNCH HOLD set: %s", self.db.kv_get("launch_hold"))
+        last = self.db.kv_get("last_resync_ts", 0)
+        if time.time() - last < 60:
+            return  # one metered snapshot per incident, not one per reconnect attempt
+        self.db.kv_set("last_resync_ts", time.time())
         log.warning("cold-recovery resync requested (%s); taking one metered snapshot", reason)
         try:
             snap = self.client.telemetry()
@@ -174,6 +184,9 @@ class Daemon:
     def watchdog(self, pulse, pol):
         tick = pulse["tick"]
         launchers = set(self.db.kv_get("launcher_ids", []))
+        held = {c.get("lifter_id") for c in self.db.kv_get("campaigns", [])
+                if c["step"] != "done" or c.get("hold_stage")}
+        launchers -= held
         for a in pulse.get("assemblies", []):
             aid, node = a["assembly_id"], a.get("node_id") or ""
             if a.get("in_transit") or node.startswith("earth_"):
@@ -244,27 +257,37 @@ class Daemon:
                 if not c.get("lifter_id"):
                     acts.append({"kind": "build_assembly", "blueprint_id": c["lifter_blueprint"],
                                  "node_id": self.home, "label": c["lifter_label"]})
-                if not c.get("kit_id"):
+                if not c.get("kit_id") and not c.get("cargo_only"):
                     acts.append({"kind": "build_assembly", "blueprint_id": c["kit_blueprint"],
                                  "node_id": self.home, "packed": True, "label": c["kit_label"]})
                 if not c.get("propellant_bought"):
                     for com, t in c["propellant"].items():
                         acts.append({"kind": "spot_trade", "node_id": "earth", "commodity": com,
                                      "delta_tonnes": round(t * 1.01 + 0.5, 2)})
+                if not c.get("cargo_bought"):
+                    for com, t in (c.get("cargo") or {}).items():
+                        acts.append({"kind": "spot_trade", "node_id": "earth", "commodity": com,
+                                     "delta_tonnes": t})
                 self._go(c, f"{cid}-order-{att}", acts, "cb_order")
             elif c["step"] == "load":
                 p = c["propellant"]
+                ids = self.db.kv_get("programs", {})
+                st = {a["assembly_id"]: a for a in pulse.get("assemblies", [])}.get(c["lifter_id"]) or {}
                 acts = [{"kind": "refuel_assembly", "assembly_id": c["lifter_id"],
                          "lox_tonnes": p.get("lox", 0.0), "lch4_tonnes": p.get("lch4", 0.0),
                          "lh2_tonnes": p.get("lh2", 0.0)},
                         {"kind": "bind_flight_software", "assembly_id": c["lifter_id"],
-                         "phase": "ascent", "program_id": c["ascent_prog"]},
+                         "phase": "ascent", "program_id": ids.get(c["ascent_prog"], c["ascent_prog"])},
                         {"kind": "bind_flight_software", "assembly_id": c["lifter_id"],
-                         "phase": "booster_landing", "program_id": c["booster_prog"]}]
+                         "phase": "booster_landing", "program_id": ids.get(c["booster_prog"], c["booster_prog"])}]
                 self._go(c, f"{cid}-load-{att}", acts, "cb_all_ok", next_step="launch")
             elif c["step"] == "launch":
                 w = pulse.get("home_weather") or {}
                 if not pol["launch_enabled"]:
+                    continue
+                if self.db.kv_get("launch_hold"):
+                    if tick % 50 == 0:
+                        log.warning("%s: launch held: %s", cid, self.db.kv_get("launch_hold"))
                     continue
                 if w.get("clearance") != "clear" or w.get("wind_shear_ms", 99) > pol["max_wind_shear_ms"]:
                     continue
@@ -275,9 +298,17 @@ class Daemon:
                     self._save_campaign(c)
                     continue
                 acts = [{"kind": "launch_transit", "assembly_id": c["lifter_id"],
-                         "destination_node": c["destination"], "launch_azimuth_deg": az,
-                         "kits": [c["kit_id"]]}]
+                         "destination_node": c["destination"], "launch_azimuth_deg": az}]
+                if c.get("kit_id"):
+                    acts[0]["kits"] = [c["kit_id"]]
+                if c.get("cargo"):
+                    acts[0]["cargo"] = c["cargo"]
                 self._go(c, f"{cid}-launch-{att}", acts, "cb_launch")
+            elif c["step"] == "deploy" and c.get("cargo_only"):
+                st = {a["assembly_id"]: a for a in pulse.get("assemblies", [])}.get(c["lifter_id"])
+                if st and not st.get("in_transit") and st.get("node_id") == c["destination"]:
+                    c["step"] = "done"
+                    self._save_campaign(c)
             elif c["step"] == "deploy":
                 st = {a["assembly_id"]: a for a in pulse.get("assemblies", [])}.get(c["lifter_id"])
                 if st and (st.get("in_transit") or st.get("node_id") != c["destination"]):
@@ -286,9 +317,11 @@ class Daemon:
                 self._go(c, f"{cid}-deploy-{att}", acts, "cb_deploy")
             elif c["step"] == "activate":
                 acts = [{"kind": "bind_site_autonomy", "assembly_id": c["station_id"],
-                         "program_id": c["site_prog"]},
+                         "program_id": self.db.kv_get("programs", {}).get(c["site_prog"], c["site_prog"])},
                         {"kind": "set_policy", "assembly_id": c["station_id"], "enabled": True,
                          "duty_cycle": 1.0, "priority": 5}]
+                if c.get("recipe"):
+                    acts[1]["recipe"] = c["recipe"]
                 self._go(c, f"{cid}-activate-{att}", acts, "cb_all_ok", next_step="done")
 
     def _go(self, c, key, acts, cb, **ctx):
@@ -333,8 +366,11 @@ class Daemon:
                 self.db.kv_set("launcher_ids", self.db.kv_get("launcher_ids", []) + [cid_])
             elif s.startswith("bought"):
                 c["propellant_bought"] = True
+                c["cargo_bought"] = True
         self.db.kv_set("programs", progs)
-        if bad or not (c.get("kit_id") and c.get("lifter_id")):
+        if c.get("lifter_id") and c["lifter_id"] not in self.db.kv_get("launcher_ids", []):
+            self.db.kv_set("launcher_ids", self.db.kv_get("launcher_ids", []) + [c["lifter_id"]])
+        if bad or not ((c.get("kit_id") or c.get("cargo_only")) and c.get("lifter_id")):
             return self._retry(c, bad or "missing ids")
         c.update(step="load", busy=False, attempt=0)
         self._save_campaign(c)

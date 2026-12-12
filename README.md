@@ -48,3 +48,42 @@ campaign template).
   stations lose ~1.5% health per tick and unpowered stages are destroyed. Scrap spent
   stages on arrival; put stations in `meo_ring` or higher.
 - The twin matches the server stand closely (orbit and booster downrange within ~1%).
+
+## Strategy agent (board task 5)
+
+`groundseg/strategy/` is a Claude Fable 5.2 agent that sits above the daemon. Every 45 s, and
+sooner when a new failed receipt or alert event appears, it reads state, asks Claude for a short
+assessment and at most one proposal, and logs the decision. It never sends sim actions and never
+uses the team token or the metered telemetry endpoints.
+
+```bash
+pip install anthropic azure-cosmos azure-identity
+```
+```bash
+echo 'ANTHROPIC_API_KEY=sk-ant-...' >> .env      # gitignored
+```
+```bash
+az login --tenant 9f02a255-40c7-4a36-90e2-bf77ca500020 --use-device-code   # for the Cosmos log
+```
+```bash
+python -m groundseg.strategy.agent               # loop
+```
+```bash
+python -m groundseg.strategy.agent --once --dry-run   # one decision, no request file
+```
+
+- **State** comes from the first source that works: `ARC_STATUS_URL` (the team `/status` JSON),
+  `data/groundseg.db` opened read-only, or `coordination/STATE.md` from `origin/main`. Live export
+  prices and the leaderboard come from the free public endpoints, cached for two minutes.
+- **Decision log**: every wake is one record with `tick`, `ts`, `summary`, `reasoning`, `proposal`,
+  `model`. Judges can read it in the Azure portal: Cosmos DB `astroridge-cosmos-dafa2e` > Data
+  Explorer > `swarm` > `decisions` > Items. A copy is appended to `analysis/decisions.jsonl`
+  (gitignored). Cosmos access is your Entra sign-in; there are no keys.
+- **Proposals** become `coordination/requests/<UTC>-strategy-<slug>.json` in the `CLAUDE.md` format.
+  Bounds are enforced in code (`strategy/requests.py`): action kinds must exist in
+  `spacerace-docs/schema.json`; credit, dealings with other companies and deletions are never
+  proposed; at most 4 actions and `--cost-cap` (default $50,000); no duplicates; one request per
+  10 minutes. The agent writes the file but does not commit it: whoever runs it pushes requests.
+- **Cost**: about 4,200 input and 1,000 output tokens per decision at `--effort low`, roughly
+  $0.07, so about $6 an hour at the default interval. Raise `--interval` to spend less.
+

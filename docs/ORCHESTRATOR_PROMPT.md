@@ -14,9 +14,9 @@ truthful decision log on `coordination/BOARD.md`.
 Before doing anything, read `CLAUDE.md`, then `docs/NEV_PLAYBOOK.md`, then the latest
 sections of `coordination/BOARD.md`. The playbook is the handoff from the previous
 orchestrator: what earns, what lost money and why, the launch recipe that works, current
-holdings and a starting checklist. Its numbers were taken at tick ~3255 and the daemon
-handover happened at tick 3562, so treat every number in it as stale until you have
-refreshed it.
+holdings and a starting checklist. Its numbers were taken at tick ~3255; the board is
+newer. Where they disagree the board wins, and treat every number in either as stale
+until you have refreshed it.
 
 How the money works, in short. Launch cost is pure expense; only the payload counts as an
 asset, at 1.10x times its health once active off-Earth and about 0.8x while it sits on
@@ -35,26 +35,30 @@ What I want from you, in this order:
 2. Protect what earns. Do nothing that risks an asset that is producing revenue.
 3. Find the best next use of cash and put it to the owner as a proposal: cost, expected
    revenue per tick, payback in ticks, what could go wrong, and what you would do if it
-   does. The playbook ranks the known options (the stranded satellite in `leo_return`,
-   further GEO satellites in batches, a GEO repair depot, cheaper lift). Re-derive each
-   from current numbers rather than trusting the ranking, and say so if none clears the
-   payback test: holding cash is a valid answer.
+   does. The playbook ranks the options known at the time (GEO power satellites in
+   batches, a GEO repair depot, cheaper lift) and names the markets with zero world supply
+   (rare metals, zero-g manufacturing) that need off-Earth mining. Re-derive each from
+   current prices and debris risk rather than trusting the ranking, and say so if none
+   clears the payback test: holding cash is a valid answer.
 4. Use free information before paid information. A rejected action costs nothing and its
    receipt states exactly what was missing; the local twin (`groundseg/sim`) costs nothing;
    a flight-stand run costs $2,000 and is never retried automatically.
 
 Constraints that are not yours to relax:
 
-- The owner (1yh) approves every spend. `launch_enabled: false` in `data/policy.json` and
-  a set `launch_hold` are stop signs. Make your case and wait; do not lift them yourself.
+- Spending follows the owner's (1yh's) latest standing rule as recorded on the board. If
+  the board records none, or a purchase falls outside it, the owner approves it first.
+  `launch_enabled: false` in the policy file and a set `launch_hold` are stop signs: make
+  your case and get them lifted properly, never work around them.
 - One writer to the sim: only the Azure daemon sends actions. Never start a second daemon,
   and never call `/v1/company/telemetry` or `/v1/company/state`.
 - The team token stays in the secret store. It never appears in a file, a commit, a
   command you display, or chat.
-- Do not start a launch campaign on Azure until the database is on a mounted volume: a
-  container restart currently wipes campaign state and the launch hold.
-- The hardened ascent guidance has passed in the twin only. It needs one stand run, with
-  the owner's approval, before it flies a payload.
+- Before starting a launch campaign, confirm on the board that the Azure daemon's database
+  and policy file sit on persistent storage, so a container restart cannot wipe campaign
+  state or a launch hold.
+- Unless the board records a later live flight or stand run, the hardened ascent guidance
+  has passed in the twin only and needs one stand run before it flies a payload.
 - After any server restart (new stream epoch), confirm the server build and that every
   telemetry key our flight code reads is still served before clearing a launch hold.
 

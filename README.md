@@ -6,6 +6,11 @@ Standalone ground segment for Space Race, built on the raw REST + WebSocket API.
 `docs/NEV_PLAYBOOK.md` (what earns, what lost money, current holdings, starting checklist),
 then `coordination/BOARD.md` (live log) and `docs/ORCHESTRATOR.md` (orchestrator brief).
 
+## Presentation and video demo
+
+- Presentation: [ARC swarm, Systems of Intelligence hackathon](https://docs.google.com/presentation/d/1tCdKpI4ycxaggJEGQ50CkeyZSHHvcRnJ/edit?slide=id.h616605edab89f8e6_1_52#slide=id.h616605edab89f8e6_1_52)
+- Video demo: [one-minute walkthrough](https://drive.google.com/file/d/1zU6fxqJa-T7JdXDqEkcQSWtkbMmxzEAt/view)
+
 ## Architecture
 
 ![ARC ground segment: Claude agents propose, one daemon on Azure acts, every action leaves a receipt](docs/architecture/arc-architecture.png)

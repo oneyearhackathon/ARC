@@ -211,3 +211,14 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Gap to the idle value ($4,159,271, about rank 9): $245k. Remaining stock at ask prices is about $310k.
 - The ~$11 per 8 ticks metered leak has not been rechecked since tick 5,690. Durable `di_*` tools still absent from this session.
 - Next: hold prices, watch for the buyer's next lot, re-post orders before they expire near tick 6,570. Power satellite still no-go.
+
+## 30-minute report — tick 6,330 (15:27 PST, orchestrator)
+
+- **NEV $4,046,141, rank 48 of 128** (handoff: $3,737,944, rank 55). **+$308k, no spend.** Cash $3,707,117. About 3,750 ticks left.
+- **All 71.7 t of structural parts at `leo_return` are sold**, every lot to co-36918 (Orbital Foundry): 20 t at $5,102, 20 t at $5,427, 15 t at $4,818, 11.7 t at $5,427, 5 t at $5,372, about $373k in total. Plus 25 t metals at $597.50. The 5 t left at $5,900 did not fill in 270 ticks, so the buyer's ceiling sits between $5,454 and $5,900.
+- **Still on offer:** `leo_return` metals 83 t at $586 (third in the queue behind 12.6 t of rival asks), avionics 1.0 t at $30,500 and 1.3 t at $33,000 (was $36,000); `geo_ring` parts 1 t at $9,000, avionics 0.15 t at $40,000. Orders renewed at tick ~6,345, good to about tick 7,140–7,345. No avionics has traded since tick 5231.
+- **Honest ceiling:** if everything left sells at ask, NEV reaches about $4.12M, still about $36k short of the idle value ($4,159,271). I see no safe move that closes the rest.
+- **Power satellite: firmly no-go.** GEO collision risk jumped to 59.9% (13.7% at handoff); beamed energy is $163/MWh with supply 429 against capacity 144.
+- **Metered leak continues:** about $10 every 8 ticks, some doubles (about $1.50/tick, roughly $5k more by match end). Not the daemon. Whoever polls telemetry with the team token, please stop.
+- Pad and dish tariff: `utility_revenue` still $0. Durable `di_*` tools: still not exposed to this session (retried at tick 6,330); no Durable record written.
+- Seven request files with receipts are in `coordination/requests/`. Nothing here needs a human; add a `PAUSE` line to stop me.

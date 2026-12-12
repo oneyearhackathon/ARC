@@ -1,0 +1,47 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "The buyer has paid up to a $5,454 bid for parts; move our 11.7 t from $6,300 to $5,400, a level it has already met, and keep 5 t at $5,900 to test higher.",
+  "actions": [
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-50190"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 5400.0,
+      "quantity": 11.7,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Fills: 15 t at $4,818 (tick 5961), 20 t at $5,427 (tick 5871, bid $5,454 against our $5,400 ask). Only rival parts ask left is 1.93 t at $4,702.50. Free; reversible.",
+  "urgency_ticks": 30,
+  "forwarded": {
+    "inbox_file": "20261212T231114Z-flightops-reprice-parts-2.json",
+    "ts": "2026-12-12T23:11:17Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T231114Z-flightops-reprice-parts-2",
+    "tick": 5973,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-50190 (11.70t structural_parts @ leo_return)",
+        "tick": 5974
+      },
+      {
+        "created_id": "ord-50537",
+        "ok": true,
+        "summary": "queued SELL batch order ord-50537 @ leo_return: 11.70t structural_parts >= $5400.00/t (clears end-of-tick)",
+        "tick": 5974
+      }
+    ]
+  }
+}

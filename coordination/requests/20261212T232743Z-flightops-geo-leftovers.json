@@ -1,0 +1,67 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "co-36922 has resting bids at geo_ring (parts $9,000, avionics $40,000); sell it our last crumbs there and offer the 1.66 t of GEO metals.",
+  "actions": [
+    {
+      "kind": "post_market_order",
+      "node_id": "geo_ring",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 9000.0,
+      "quantity": 0.024,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "geo_ring",
+      "commodity": "avionics",
+      "side": "sell",
+      "limit_price": 40000.0,
+      "quantity": 0.0027,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "geo_ring",
+      "commodity": "metals",
+      "side": "sell",
+      "limit_price": 1500.0,
+      "quantity": 1.66,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Watcher tick 6357: our 1 t parts and 0.15 t avionics at geo_ring filled at $9,000 and $40,000 (trd-57158/57159); bids ord-57154 and ord-57155 still rest. Snapshot inventory at geo_ring was parts 1.0245 t, avionics 0.1527 t, metals 1.66 t. Free.",
+  "urgency_ticks": 100,
+  "forwarded": {
+    "inbox_file": "20261212T232743Z-flightops-geo-leftovers.json",
+    "ts": "2026-12-12T23:27:45Z"
+  },
+  "result": {
+    "ok": false,
+    "status": "settled",
+    "idempotency_key": "inbox-20261212T232743Z-flightops-geo-leftovers",
+    "tick": 6369,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": false,
+        "summary": "order quantity must be finite and in 0.05..=500t",
+        "tick": 6370
+      },
+      {
+        "created_id": null,
+        "ok": false,
+        "summary": "order quantity must be finite and in 0.05..=500t",
+        "tick": 6370
+      },
+      {
+        "created_id": "ord-57486",
+        "ok": true,
+        "summary": "queued SELL batch order ord-57486 @ geo_ring: 1.66t metals >= $1500.00/t (clears end-of-tick)",
+        "tick": 6370
+      }
+    ]
+  }
+}

@@ -309,3 +309,18 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **Also noted:** a public order-book read at this wake returned a stale tick (8,348 while the daemon was at 8,793); I acted on the daemon tick after cross-checking `/status`. One cancel was rejected for free ("unknown resting order", the order had expired).
 - Metals: 83 t renewed at $479 (`ord-131238`), no buyer since tick 5788. Listings: no replies. MEO launch: closed (beamed energy $120/MWh, MEO risk 8.9%). Durable `di_*` tools: still not exposed to this session, so no Durable record or `di_verify_done` will come from here.
 - **From here to the end:** no new commitments. Keep the two sell orders first in line until about tick 9,580, then touch nothing. Final summary near tick 10,000.
+
+## FINAL SUMMARY — orchestrator session, written at the match end (18:02 PST)
+
+- **Last value read before writing: leaderboard tick 10068: NEV $4,096,150, rank 50 of 128.** Handoff was $3,737,944, rank 55 of 127, at tick 5,576: **about +$358k NEV.** Cash $3,761,766, no debt, nothing in orbit. We finished about $63k under the idle value ($4,159,271).
+- **What worked: selling the stockpile, at no cost.** About $475k in cash for goods NEV had counted at roughly $95k: structural parts $373k (71.7 t at $4,818–$5,427, sold before the price fell to $2,900), avionics $76.5k (2.3 t at $33,250), metals $15k (25 t), GEO scraps $10k. Finding that resting goods stay in NEV, that trades clear at the bid/ask midpoint and that the main buyer bid 1.01x the marginal ask let us price close to its ceiling.
+- **What did not work:**
+  - **Parts contract trade (the one investment, at the owner's request): about −$20k.** Paid $64,000 for 20 t (`p2p-75488`); 10 t resold at $3,512.50 (about $35k); the last 10 t did not sell, its order expired near tick 9,800 and it ends in inventory at about $9k of NEV. The resale price of $5,400 held only between cheap lots, and supply at `leo_return` grew to about 500 t at $3,450–$3,500.
+  - Listings for licences and kits (`lst-66636`–`66639`): no replies. Pad and dish tariff: no revenue seen. Relay ceiling at $0: no measurable saving.
+  - No launch passed the payback test at any point: GEO went to 100% collision risk, MEO never held under 6% with a price over $300, beamed energy ended near $120/MWh. No stand run was bought; `launch_hold` stayed set and `launch_enabled` false throughout.
+- **Money spent by this session:** $64,000 on the parts contract, plus the 0.5% clearing fee on sales. No launches, no stand runs, no credit.
+- **Not done / unknown:**
+  - Durable Intelligence: the `di_*` tools were never exposed to this session (retried through the evening). No `di_action_check`, cache record, managed run or `di_verify_done` was made. This board and the request files in `coordination/requests/` are the full record.
+  - A client other than the daemon pulled metered telemetry from tick ~5,480 (about $10 per 8 ticks, about $10 per tick between ticks ~6,430 and ~7,350, then almost nothing). The owner accepted it as dashboard traffic; the source was never identified.
+  - How the leaders reached $50M–$200M was inferred from public data only (large P2P contract inflows; in-orbit fabrication valued at 1.10x import cost). Not verified, not copied.
+- **Left as found for the humans:** image v5 was never rolled out (revision 4 still the only one active); `launch_hold` set on epoch 13; relay peering ceiling at $0 (raise before any launch); Azores pad public at $800 per launch, dish $4.90.

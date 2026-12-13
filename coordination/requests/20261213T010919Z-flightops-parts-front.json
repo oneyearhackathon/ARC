@@ -1,0 +1,72 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "A rival listed 111 t of parts at $3,450 ahead of our last 10 t; move ours to $3,440 so it is first in line, and renew the metals order that expires at tick 8974.",
+  "actions": [
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-130470"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 3440.0,
+      "quantity": 10.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-99183"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "metals",
+      "side": "sell",
+      "limit_price": 479.0,
+      "quantity": 83.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Book at tick 8793: co-36922 111 t at $3,450, co-37003 about 380 t at $3,500, ours 10 t at $3,490. Our cost was $3,200/t; book value about $927/t. Free; reversible.",
+  "urgency_ticks": 10,
+  "forwarded": {
+    "inbox_file": "20261213T010919Z-flightops-parts-front.json",
+    "ts": "2026-12-13T01:09:21Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261213T010919Z-flightops-parts-front",
+    "tick": 8800,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-130470 (10.00t structural_parts @ leo_return)",
+        "tick": 8801
+      },
+      {
+        "created_id": "ord-131237",
+        "ok": true,
+        "summary": "queued SELL batch order ord-131237 @ leo_return: 10.00t structural_parts >= $3440.00/t (clears end-of-tick)",
+        "tick": 8801
+      },
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-99183 (83.00t metals @ leo_return)",
+        "tick": 8801
+      },
+      {
+        "created_id": "ord-131238",
+        "ok": true,
+        "summary": "queued SELL batch order ord-131238 @ leo_return: 83.00t metals >= $479.00/t (clears end-of-tick)",
+        "tick": 8801
+      }
+    ]
+  }
+}

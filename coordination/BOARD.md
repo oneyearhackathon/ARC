@@ -324,3 +324,4 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
   - A client other than the daemon pulled metered telemetry from tick ~5,480 (about $10 per 8 ticks, about $10 per tick between ticks ~6,430 and ~7,350, then almost nothing). The owner accepted it as dashboard traffic; the source was never identified.
   - How the leaders reached $50M–$200M was inferred from public data only (large P2P contract inflows; in-orbit fabrication valued at 1.10x import cost). Not verified, not copied.
 - **Left as found for the humans:** image v5 was never rolled out (revision 4 still the only one active); `launch_hold` set on epoch 13; relay peering ceiling at $0 (raise before any launch); Azores pad public at $800 per launch, dish $4.90.
+- **Final, read at tick 10,080: NEV $4,096,150.08, rank 50 of 128.** Orchestrator loop stopped; this session submits nothing further.

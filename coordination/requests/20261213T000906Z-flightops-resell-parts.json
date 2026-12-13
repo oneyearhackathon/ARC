@@ -1,0 +1,37 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "co-37003 delivered 20 t of structural parts at leo_return under p2p-75488 ($64,000); list them at $5,400 for the steady buyer.",
+  "actions": [
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 5400.0,
+      "quantity": 20.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "DM msg from co-37003 at tick 7342: p2p-75488 completed, 20 t delivered; cash fell $64,000 at tick 7328. co-36918 paid $5,427 for 30 t at tick 7275 against $5,400 asks. Free.",
+  "urgency_ticks": 20,
+  "forwarded": {
+    "inbox_file": "20261213T000906Z-flightops-resell-parts.json",
+    "ts": "2026-12-13T00:09:07Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261213T000906Z-flightops-resell-parts",
+    "tick": 7355,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": "ord-77520",
+        "ok": true,
+        "summary": "queued SELL batch order ord-77520 @ leo_return: 20.00t structural_parts >= $5400.00/t (clears end-of-tick)",
+        "tick": 7356
+      }
+    ]
+  }
+}

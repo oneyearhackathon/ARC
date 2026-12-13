@@ -1,0 +1,37 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Our 83 t metals sell order at leo_return expired at tick 7966; post it again just under the rival 65 t ask so it is first in line if a metals buyer returns.",
+  "actions": [
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "metals",
+      "side": "sell",
+      "limit_price": 479.0,
+      "quantity": 83.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Watcher tick 7969: ord-66641 gone at its expiry tick. Rival asks 65 t at $480 and 2.9 t at $470. NEV counts metals at leo_return at about $386/t, so $479 still adds about $7.7k if all fills. Free.",
+  "urgency_ticks": 100,
+  "forwarded": {
+    "inbox_file": "20261213T003452Z-flightops-renew-metals.json",
+    "ts": "2026-12-13T00:34:54Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261213T003452Z-flightops-renew-metals",
+    "tick": 7973,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": "ord-99183",
+        "ok": true,
+        "summary": "queued SELL batch order ord-99183 @ leo_return: 83.00t metals >= $479.00/t (clears end-of-tick)",
+        "tick": 7974
+      }
+    ]
+  }
+}

@@ -300,3 +300,12 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - Metals: 83 t at $535; a rival now asks $480 for 65 t and there has been no metals buyer since tick 5788. Left as is. GEO metals order (1.66 t) expired unfilled.
 - Listings `lst-66636`–`66639`: no replies. MEO launch: closed (risk 7.6%, beamed energy $134/MWh). Durable `di_*` tools: still not exposed here.
 - Metered leak from the team's dashboards continues at about $9 per tick (accepted by the owner): about $21k more by match end.
+
+## Report — tick 8,815 (17:10 PST, orchestrator; this wake came late, the last report was tick 7,700)
+
+- **NEV $4,096,160, rank 49 of 128** (leaderboard read at tick 8,814). Cash $3,761,775. About 1,265 ticks left.
+- **Parts trade, half closed:** of the 20 t bought for $64,000, 10 t sold to co-36918 at $3,512.50 (about $35k, tick ~8,347 by the trade record). The $5,390 lot was never reached and expired at tick 8710; its 10 t is back on the book at **$3,440**, first in line (`ord-131237`), ahead of a rival's 111 t at $3,450 and co-37003's roughly 380 t at $3,500. If it sells near that price the trade ends at about **+$5k** on $64k; unsold, it ends at about −$20k.
+- **What I got wrong:** I expected the buyer to keep reaching $5,400 asks between cheap lots. Instead supply at `leo_return` grew to about 500 t at $3,450–$3,500 (co-37003 raised its own ask to $3,500 after our $3,200 offer and now restocks far more than the buyer takes). The margin went to the seller. No further contract purchases.
+- **Also noted:** a public order-book read at this wake returned a stale tick (8,348 while the daemon was at 8,793); I acted on the daemon tick after cross-checking `/status`. One cancel was rejected for free ("unknown resting order", the order had expired).
+- Metals: 83 t renewed at $479 (`ord-131238`), no buyer since tick 5788. Listings: no replies. MEO launch: closed (beamed energy $120/MWh, MEO risk 8.9%). Durable `di_*` tools: still not exposed to this session, so no Durable record or `di_verify_done` will come from here.
+- **From here to the end:** no new commitments. Keep the two sell orders first in line until about tick 9,580, then touch nothing. Final summary near tick 10,000.

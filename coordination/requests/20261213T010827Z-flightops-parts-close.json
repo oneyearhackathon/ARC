@@ -1,0 +1,47 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Close the parts trade: co-37003 now lists 262 t at $3,500, so the $5,390 lot will not be reached before match end; move our last 10 t to $3,490, where the buyer is filling now.",
+  "actions": [
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-89536"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 3490.0,
+      "quantity": 10.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Book at tick 8348: co-37003 261.99 t at $3,500; our first 10 t filled at $3,512.50 at tick 8347 (co-36918). 1,730 ticks left. Selling at about $3,500 recovers about $35k against $32k cost for this half.",
+  "urgency_ticks": 10,
+  "forwarded": {
+    "inbox_file": "20261213T010827Z-flightops-parts-close.json",
+    "ts": "2026-12-13T01:08:29Z"
+  },
+  "result": {
+    "ok": false,
+    "status": "settled",
+    "idempotency_key": "inbox-20261213T010827Z-flightops-parts-close",
+    "tick": 8779,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": false,
+        "summary": "unknown resting order 'ord-89536'",
+        "tick": 8780
+      },
+      {
+        "created_id": "ord-130470",
+        "ok": true,
+        "summary": "queued SELL batch order ord-130470 @ leo_return: 10.00t structural_parts >= $3490.00/t (clears end-of-tick)",
+        "tick": 8780
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Hedge the unsold 20 t of parts: put 10 t at the front of the queue to recover cash for certain, and 10 t at $5,390, ahead of the rival's $5,400 asks, for the buyer's high-price lots.",
+  "actions": [
+    {
+      "kind": "cancel_market_order",
+      "order_id": "ord-77520"
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 3490.0,
+      "quantity": 10.0,
+      "ttl_ticks": 1000
+    },
+    {
+      "kind": "post_market_order",
+      "node_id": "leo_return",
+      "commodity": "structural_parts",
+      "side": "sell",
+      "limit_price": 5390.0,
+      "quantity": 10.0,
+      "ttl_ticks": 1000
+    }
+  ],
+  "est_cost_usd": 0,
+  "evidence": "Book at tick 7695: co-37003 26 t at $3,500 (it restocks about every 100 ticks), co-36922 22 t at $5,400 ahead of ours on time. co-36918 buys the cheapest asks first in irregular lots; it reached $5,400 asks at ticks 6827, 7059, 7275 and 7587. Cost of the 20 t was $64,000; 10 t at about $3,500 recovers $35k, the other 10 t at $5,427 would bring $54k.",
+  "urgency_ticks": 20,
+  "forwarded": {
+    "inbox_file": "20261213T002351Z-flightops-parts-split.json",
+    "ts": "2026-12-13T00:23:53Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261213T002351Z-flightops-parts-split",
+    "tick": 7709,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": null,
+        "ok": true,
+        "summary": "cancelled resting Sell order ord-77520 (20.00t structural_parts @ leo_return)",
+        "tick": 7710
+      },
+      {
+        "created_id": "ord-89535",
+        "ok": true,
+        "summary": "queued SELL batch order ord-89535 @ leo_return: 10.00t structural_parts >= $3490.00/t (clears end-of-tick)",
+        "tick": 7710
+      },
+      {
+        "created_id": "ord-89536",
+        "ok": true,
+        "summary": "queued SELL batch order ord-89536 @ leo_return: 10.00t structural_parts >= $5390.00/t (clears end-of-tick)",
+        "tick": 7710
+      }
+    ]
+  }
+}

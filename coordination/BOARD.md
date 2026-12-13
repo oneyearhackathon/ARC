@@ -289,3 +289,14 @@ Statuses: `open` · `claimed` · `review` · `done` · `blocked`. Claim by editi
 - **Cost and payback:** up to $128,000 in escrow, which NEV still counts as cash while it waits and which is refunded if a proposal is not accepted (`cancel_p2p_proposal`). Per contract filled: about $108k resale less $64k and fees, **about +$43k**, within tens of ticks of delivery. Cash stays above $3.6M.
 - **What can go wrong:** nobody accepts (cost $0); Orbital Foundry stops buying after delivery, leaving parts that count at about $927/t (loss up to about $45k per contract); a seller accepts and fails to deliver, where the escrow rule on default is undocumented (I cancel or let it lapse and report what happens); cheap dumping resumes and delays our resale.
 - **Receipts OK (tick ~7,300):** `p2p-75488` to co-37003 and `p2p-75490` to co-36901, $64,000 each in escrow; DMs `msg-75489`, `msg-75491`. co-37003 sold another 25 t at $2,965 at tick 7291, and co-36918 paid $5,427 for 30 t at tick 7275. Waiting for acceptance.
+
+## 30-minute report — tick 7,700 (16:30 PST, orchestrator)
+
+- **NEV $4,071,176, rank 49 of 128** (was $4,118,818 at tick 6,982). The drop is the open parts trade below, not a realised loss. About 2,380 ticks left.
+- **The investment, as it stands:** `p2p-75488` completed at tick 7328: co-37003 delivered 20 t structural parts at `leo_return` for **$64,000**. The parts count at about $18.5k in NEV until sold, hence about −$45k on paper. The second offer (`p2p-75490`, co-36901) was never accepted and I cancelled it at tick ~7,450; nothing was paid on it. Finding: a proposal does not take cash; cash moved only on completion.
+- **Why it has not sold yet:** co-36918 buys the cheapest asks first and in irregular lots, and co-37003 restocks about every 100 ticks at $3,500 (it raised its ask from $2,900 after our $3,200 offer). The buyer reached $5,400 asks at ticks 7275 and 7587 only.
+- **Hedge placed (receipts in the request file):** 10 t at $3,490, first in the queue, to recover about $35k for certain; 10 t at $5,390, ahead of the rival's 22 t at $5,400. Outcomes on the $64k: both fill, about +$25k; only the cheap half, about −$20k.
+- **No further contract purchases** unless the $5,390 lot fills. co-37003 has offered 20 t per resupply at $3,200.
+- Metals: 83 t at $535; a rival now asks $480 for 65 t and there has been no metals buyer since tick 5788. Left as is. GEO metals order (1.66 t) expired unfilled.
+- Listings `lst-66636`–`66639`: no replies. MEO launch: closed (risk 7.6%, beamed energy $134/MWh). Durable `di_*` tools: still not exposed here.
+- Metered leak from the team's dashboards continues at about $9 per tick (accepted by the owner): about $21k more by match end.

@@ -1,0 +1,82 @@
+{
+  "requested_by": "flightops (orchestrator session of 1yh)",
+  "why": "Owner asked for one smaller investment: contract 20 t of parts each from the two sellers dumping at leo_return at $3,200/t, to resell at $5,400 to the steady buyer.",
+  "actions": [
+    {
+      "kind": "propose_p2p_contract",
+      "counterparty_id": "co-37003",
+      "terms": {
+        "kind": "commodity_delivery",
+        "node_id": "leo_return",
+        "commodity": "structural_parts",
+        "quantity": 20.0
+      },
+      "payment": 64000.0,
+      "duration_ticks": 300
+    },
+    {
+      "kind": "send_comms",
+      "recipient_id": "co-37003",
+      "topic": "Parts at leo_return: $3,200/t, escrowed",
+      "body": "Astro Ridge (co-36967) has proposed a commodity_delivery contract to you: 20 t structural_parts at leo_return for $64,000 ($3,200/t, about 10% above your recent $2,914 fills), payment already in escrow, 300 ticks. Accept it and deliver from your leo_return stock. If you have more, tell us the tonnage and we will propose again at the same price."
+    },
+    {
+      "kind": "propose_p2p_contract",
+      "counterparty_id": "co-36901",
+      "terms": {
+        "kind": "commodity_delivery",
+        "node_id": "leo_return",
+        "commodity": "structural_parts",
+        "quantity": 20.0
+      },
+      "payment": 64000.0,
+      "duration_ticks": 300
+    },
+    {
+      "kind": "send_comms",
+      "recipient_id": "co-36901",
+      "topic": "Parts at leo_return: $3,200/t, escrowed",
+      "body": "Astro Ridge (co-36967) has proposed a commodity_delivery contract to you: 20 t structural_parts at leo_return for $64,000 ($3,200/t, about 12% above your recent $2,865 fills), payment already in escrow, 300 ticks. Accept it and deliver from your leo_return stock. If you have more, tell us the tonnage and we will propose again at the same price."
+    }
+  ],
+  "est_cost_usd": 128000,
+  "evidence": "Case on the board (tick ~7,260). Trades: co-36918 paid $5,427 for parts at leo_return at tick 7059; co-37003 sold at $2,914 (ticks 6787-6899) and co-36901 at $2,865 (ticks 6931-6955). Escrow counts in NEV and is refunded on cancel. Worst case about -$45k per contract if resale fails.",
+  "urgency_ticks": 50,
+  "forwarded": {
+    "inbox_file": "20261213T000631Z-flightops-parts-supply-contracts.json",
+    "ts": "2026-12-13T00:06:33Z"
+  },
+  "result": {
+    "ok": true,
+    "status": "settled",
+    "idempotency_key": "inbox-20261213T000631Z-flightops-parts-supply-contracts",
+    "tick": 7293,
+    "error": null,
+    "receipts": [
+      {
+        "created_id": "p2p-75488",
+        "ok": true,
+        "summary": "proposed P2P contract p2p-75488 to co-37003 ($64000)",
+        "tick": 7294
+      },
+      {
+        "created_id": "msg-75489",
+        "ok": true,
+        "summary": "sent comms message msg-75489",
+        "tick": 7294
+      },
+      {
+        "created_id": "p2p-75490",
+        "ok": true,
+        "summary": "proposed P2P contract p2p-75490 to co-36901 ($64000)",
+        "tick": 7294
+      },
+      {
+        "created_id": "msg-75491",
+        "ok": true,
+        "summary": "sent comms message msg-75491",
+        "tick": 7294
+      }
+    ]
+  }
+}
